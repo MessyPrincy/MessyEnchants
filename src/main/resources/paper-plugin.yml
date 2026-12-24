@@ -5,7 +5,7 @@ version: '${version}'
 
 main: dev.messyprincy.messyEnchants.MessyEnchants
 bootstrapper: dev.messyprincy.messyEnchants.MessyEnchantsBootstrap
-api-version: '26.3'
+api-version: '26.4'
 load: POSTWORLD
 
 authors: [ MessyPrincy ]

@@ -1,6 +1,6 @@
 [versions]
 paper-api = "26.4.build.+"
-minecraft = "26.4.1"
+minecraft = "26.4"
 
 run-task = "3.2.0"
 
