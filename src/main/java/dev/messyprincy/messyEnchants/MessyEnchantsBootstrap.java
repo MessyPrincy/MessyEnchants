@@ -1,12 +1,58 @@
 package dev.messyprincy.messyEnchants;
 
+import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
+import io.papermc.paper.plugin.lifecycle.event.LifecycleEvent;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import io.papermc.paper.registry.RegistryKey;
+import io.papermc.paper.registry.data.EnchantmentRegistryEntry;
+import io.papermc.paper.registry.event.RegistryComposeEvent;
+import io.papermc.paper.registry.event.RegistryEvents;
+import io.papermc.paper.registry.event.WritableRegistry;
+import io.papermc.paper.registry.keys.EnchantmentKeys;
+import io.papermc.paper.registry.keys.tags.EnchantmentTagKeys;
+import io.papermc.paper.registry.keys.tags.ItemTypeTagKeys;
+import io.papermc.paper.tag.PostFlattenTagRegistrar;
+import net.kyori.adventure.text.Component;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.EquipmentSlotGroup;
+
+import java.util.Set;
+
 
 class MessyEnchantsBootstrap implements PluginBootstrap {
 
     @Override
     public void bootstrap(final BootstrapContext context) {
-        // Plugin bootstrap logic
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.ENCHANTMENT), event -> {
+            registerAllEnchantments(event.registry(), event);
+        });
+
+        context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.ENCHANTMENT), event -> {
+            registerAllTagsEnchantments(event.registrar());
+        });
+    }
+
+    private void registerAllEnchantments(WritableRegistry<Enchantment, EnchantmentRegistryEntry.Builder> registry,
+                                         RegistryComposeEvent<Enchantment, EnchantmentRegistryEntry.Builder> event) {
+        registry.register(
+                EnchantKeys.BORE,
+                b -> b.description(Component.text("Bore"))
+                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.PICKAXES))
+                        .anvilCost(1)
+                        .maxLevel(1)
+                        .weight(10)
+                        .minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(41, 0))
+                        .maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(91, 0))
+                        .activeSlots(EquipmentSlotGroup.MAINHAND)
+        );
+    }
+
+    private void registerAllTagsEnchantments(PostFlattenTagRegistrar registrar) {
+        registrar.addToTag(
+                EnchantmentTagKeys.IN_ENCHANTING_TABLE,
+                Set.of()
+        );
     }
 }

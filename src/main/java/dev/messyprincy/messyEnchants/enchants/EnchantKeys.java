@@ -1,4 +1,14 @@
 package dev.messyprincy.messyEnchants.enchants;
 
-public class EnchantKeys {
+import io.papermc.paper.registry.RegistryKey;
+import io.papermc.paper.registry.TypedKey;
+import net.kyori.adventure.key.Key;
+import org.bukkit.enchantments.Enchantment;
+
+public final class EnchantKeys {
+    public static final TypedKey<Enchantment> BORE = eKey("bore");
+
+    private static TypedKey<Enchantment> eKey(String name) {
+        return TypedKey.create(RegistryKey.ENCHANTMENT, Key.key("messyenchants", name));
+    }
 }
