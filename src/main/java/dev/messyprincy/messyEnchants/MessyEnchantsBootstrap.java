@@ -28,7 +28,7 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
         });
 
         context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.ENCHANTMENT), event -> {
-            registerAllTagsEnchantments(event.registrar());
+            registerAllTags(event.registrar());
         });
     }
 
@@ -45,12 +45,29 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(91, 0))
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
         );
+
+        registry.register(
+                EnchantKeys.LIFESTEAL,
+                b -> b.description(Component.text("Lifesteal"))
+                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.ENCHANTABLE_MELEE_WEAPON))
+                        .anvilCost(1)
+                        .maxLevel(3)
+                        .weight(10)
+                        .minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(14, 14))
+                        .maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(31, 31))
+                        .activeSlots(EquipmentSlotGroup.MAINHAND)
+        );
     }
 
-    private void registerAllTagsEnchantments(PostFlattenTagRegistrar registrar) {
+    private void registerAllTags(PostFlattenTagRegistrar registrar) {
         registrar.addToTag(
                 EnchantmentTagKeys.IN_ENCHANTING_TABLE,
-                Set.of()
+                Set.of(EnchantKeys.LIFESTEAL)
+        );
+
+        registrar.addToTag(
+                EnchantmentTagKeys.ON_MOB_SPAWN_EQUIPMENT,
+                Set.of(EnchantKeys.LIFESTEAL)
         );
     }
 }

@@ -24,8 +24,6 @@ public class BoreListener implements Listener {
         if (players.contains(player)) return;
 
         ItemStack item = player.getInventory().getItemInMainHand();
-        if (item.getType().isAir() || !item.getType().name().endsWith("_PICKAXE")) return;
-
         int level = EnchantUtils.getLevelOfEnchantment(item, EnchantKeys.BORE);
         if (level < 1) return;
 
