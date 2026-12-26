@@ -11,11 +11,15 @@ Swords & Spears, heals for (5 * enchantLevel)% of the final damage dealt
 
 **Pull (III)**
 
-Shields, when blocking damage pulls entities in a (5 * enchantLevel) block radius and gives them the freezing effect for (3 * enchantLevel) seconds
+Shield, when blocking damage pulls entities in a (5 * enchantLevel) block radius and gives them the freezing effect for (3 * enchantLevel) seconds
 
 **Cleaving (III)**
 
 Axes, adds 1 + (1 * enchantLevel) damage and (1 * enchantLevel) seconds of shield stunning
+
+**Mitigate (V)***
+
+Chestplates, ignores (8 * enchantLevel)% of final damage taken that is redistributed over 3 seconds
 
 ## License
 Meßy's Enchants © 2026 by MessyPrincy is licensed under CC BY-NC-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/ 

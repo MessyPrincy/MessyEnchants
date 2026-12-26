@@ -10,6 +10,7 @@ public final class EnchantKeys {
     public static final TypedKey<Enchantment> LIFESTEAL = eKey("lifesteal");
     public static final TypedKey<Enchantment> PULL = eKey("pull");
     public static final TypedKey<Enchantment> CLEAVING = eKey("cleaving");
+    public static final TypedKey<Enchantment> MITIGATE = eKey("mitigate");
 
     private static TypedKey<Enchantment> eKey(String name) {
         return TypedKey.create(RegistryKey.ENCHANTMENT, Key.key("messyenchants", name));
