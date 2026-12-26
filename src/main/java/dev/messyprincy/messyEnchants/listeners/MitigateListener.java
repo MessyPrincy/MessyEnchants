@@ -11,6 +11,7 @@ import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.EntityEquipment;
@@ -23,7 +24,7 @@ public class MitigateListener implements Listener {
     private static final int DAMAGE_TICKS = 3;
     private static final int MINECRAFT_TICK_BETWEEN_DAMAGE_TICK = 20;
 
-    @EventHandler (ignoreCancelled = true)
+    @EventHandler (ignoreCancelled = true, priority = EventPriority.HIGH)
     public void onEntityDamage(EntityDamageEvent e) {
         Entity entity = e.getEntity();
         if (!(entity instanceof LivingEntity livingEntity)) return;
@@ -38,8 +39,9 @@ public class MitigateListener implements Listener {
         if (level < 1) return;
 
         double finalDamage = e.getFinalDamage();
-        double true_damage = finalDamage * (PERCENT_PER_LEVEL * level);
         e.setDamage(e.getDamage() - (e.getDamage() * (PERCENT_PER_LEVEL * level)));
+        double reducedDamaged = e.getFinalDamage();
+        double trueDamage = finalDamage - reducedDamaged;
 
         DamageType trueDamageType = RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE).get(DamageKeys.TRUE_DAMAGE);
         DamageSource damageSource = DamageSource.builder(trueDamageType).build();
@@ -54,7 +56,7 @@ public class MitigateListener implements Listener {
             int noDamageTick = livingEntity.getNoDamageTicks();
             double lastDamage = livingEntity.getLastDamage();
 
-            livingEntity.damage(true_damage/DAMAGE_TICKS, damageSource);
+            livingEntity.damage(trueDamage/DAMAGE_TICKS, damageSource);
             if (damageTicks.decrementAndGet() < 1) {
                 scheduledTask.cancel();
             }
