@@ -5,16 +5,21 @@ import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import io.papermc.paper.registry.RegistryKey;
+import io.papermc.paper.registry.TypedKey;
 import io.papermc.paper.registry.data.EnchantmentRegistryEntry;
 import io.papermc.paper.registry.event.RegistryComposeEvent;
 import io.papermc.paper.registry.event.RegistryEvents;
 import io.papermc.paper.registry.event.WritableRegistry;
+import io.papermc.paper.registry.keys.ItemTypeKeys;
 import io.papermc.paper.registry.keys.tags.EnchantmentTagKeys;
 import io.papermc.paper.registry.keys.tags.ItemTypeTagKeys;
+import io.papermc.paper.registry.set.RegistrySet;
 import io.papermc.paper.tag.PostFlattenTagRegistrar;
 import net.kyori.adventure.text.Component;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.EquipmentSlotGroup;
+import org.bukkit.inventory.ItemType;
 
 import java.util.Set;
 
@@ -52,17 +57,30 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.ENCHANTABLE_MELEE_WEAPON))
                         .anvilCost(1)
                         .maxLevel(3)
-                        .weight(10)
+                        .weight(1)
                         .minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(14, 14))
                         .maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(31, 31))
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
+        );
+
+        registry.register(
+                EnchantKeys.PULL,
+                b -> b.description(Component.text("Pull"))
+                        .supportedItems(RegistrySet.keySet(ItemTypeKeys.SHIELD))
+                        .anvilCost(1)
+                        .maxLevel(3)
+                        .weight(5)
+                        .minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(15, 9))
+                        .maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(65, 9))
+                        .activeSlots(EquipmentSlotGroup.OFFHAND)
         );
     }
 
     private void registerAllTags(PostFlattenTagRegistrar registrar) {
         registrar.addToTag(
                 EnchantmentTagKeys.IN_ENCHANTING_TABLE,
-                Set.of(EnchantKeys.LIFESTEAL)
+                Set.of(EnchantKeys.LIFESTEAL,
+                        EnchantKeys.PULL)
         );
 
         registrar.addToTag(

@@ -8,6 +8,7 @@ import org.bukkit.enchantments.Enchantment;
 public final class EnchantKeys {
     public static final TypedKey<Enchantment> BORE = eKey("bore");
     public static final TypedKey<Enchantment> LIFESTEAL = eKey("lifesteal");
+    public static final TypedKey<Enchantment> PULL = eKey("pull");
 
     private static TypedKey<Enchantment> eKey(String name) {
         return TypedKey.create(RegistryKey.ENCHANTMENT, Key.key("messyenchants", name));

@@ -3,11 +3,15 @@ Just a plugin of vanilla-like custom enchants using paper's newest data-driven r
 ## Current included enchants
 **Bore (I)**
 
-Pickaxes, mines in a 3x3 radius
+Pickaxes, mines in a 3x3x(enchantLevel) radius
 
 **Lifesteal (III)**
 
-Heals for 0.5% of the final damage per lifesteal level
+Swords & Spears, heals for (5 * enchantLevel)% of the final damage dealt
+
+**Pull (III)**
+
+Shields, when blocking damage pulls entities in a (5 * enchantLevel) block radius and gives them the freezing effect for (3 * enchantLevel) seconds
 
 ## License
 Meßy's Enchants © 2026 by MessyPrincy is licensed under CC BY-NC-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/ 
