@@ -17,7 +17,7 @@ Shield, when blocking damage pulls entities in a (5 * enchantLevel) block radius
 
 Axes, adds 1 + (1 * enchantLevel) damage and (1 * enchantLevel) seconds of shield stunning
 
-**Mitigate (V)***
+**Mitigate (V)**
 
 Chestplates, ignores (8 * enchantLevel)% of final damage taken that is redistributed over 3 seconds
 
