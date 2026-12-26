@@ -25,6 +25,9 @@ import java.util.Set;
 
 
 class MessyEnchantsBootstrap implements PluginBootstrap {
+    private static final EnchantmentRegistryEntry.EnchantmentCost MIN_3 = EnchantmentRegistryEntry.EnchantmentCost.of(15, 9);
+    private static final EnchantmentRegistryEntry.EnchantmentCost MAX_3 = EnchantmentRegistryEntry.EnchantmentCost.of(65, 9);
+
 
     @Override
     public void bootstrap(final BootstrapContext context) {
@@ -58,8 +61,8 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .anvilCost(1)
                         .maxLevel(3)
                         .weight(1)
-                        .minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(14, 14))
-                        .maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(31, 31))
+                        .minimumCost(MIN_3)
+                        .maximumCost(MAX_3)
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
         );
 
@@ -70,9 +73,22 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .anvilCost(1)
                         .maxLevel(3)
                         .weight(5)
-                        .minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(15, 9))
-                        .maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(65, 9))
+                        .minimumCost(MIN_3)
+                        .maximumCost(MAX_3)
                         .activeSlots(EquipmentSlotGroup.OFFHAND)
+        );
+
+        registry.register(
+                EnchantKeys.CLEAVING,
+                b -> b.description(Component.text("Cleaving"))
+                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.AXES))
+                        .anvilCost(1)
+                        .maxLevel(3)
+                        .weight(2)
+                        .minimumCost(MIN_3)
+                        .maximumCost(MAX_3)
+                        .activeSlots(EquipmentSlotGroup.MAINHAND)
+                        .exclusiveWith(event.getOrCreateTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE))
         );
     }
 
@@ -80,12 +96,23 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
         registrar.addToTag(
                 EnchantmentTagKeys.IN_ENCHANTING_TABLE,
                 Set.of(EnchantKeys.LIFESTEAL,
-                        EnchantKeys.PULL)
+                        EnchantKeys.PULL,
+                        EnchantKeys.CLEAVING)
         );
 
         registrar.addToTag(
                 EnchantmentTagKeys.ON_MOB_SPAWN_EQUIPMENT,
-                Set.of(EnchantKeys.LIFESTEAL)
+                Set.of(EnchantKeys.LIFESTEAL,
+                        EnchantKeys.CLEAVING)
+        );
+
+        registrar.addToTag(
+                EnchantmentTagKeys.TRADEABLE,
+                Set.of(EnchantKeys.CLEAVING)
+        );
+
+        registrar.addToTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE,
+                Set.of(EnchantKeys.CLEAVING)
         );
     }
 }

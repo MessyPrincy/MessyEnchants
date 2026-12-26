@@ -30,7 +30,7 @@ public class PullListener implements Listener {
         if (e.getDamage(EntityDamageEvent.DamageModifier.BLOCKING) >= 0) return;
 
         ItemStack offHand = player.getInventory().getItemInOffHand();
-        int level = EnchantUtils.getLevelOfEnchantment(offHand, EnchantKeys.PULL);
+        int level = EnchantUtils.getLevel(offHand, EnchantKeys.PULL);
         if (level < 1) return;
 
         Collection<LivingEntity> entities = player.getLocation().getNearbyLivingEntities(level * BLOCKS_PER_LEVEL);
@@ -42,7 +42,7 @@ public class PullListener implements Listener {
                             PotionEffectType.FREEZING,
                             TICKS_PER_LEVEL * level,
                             0,
-                            false));
+                            true));
                     livingEntity.setVelocity(getPullVector(player, livingEntity).multiply(PULL_PERCENTAGE));
                     offHand.damage(1, livingEntity);
                 });

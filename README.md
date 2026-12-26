@@ -13,6 +13,10 @@ Swords & Spears, heals for (5 * enchantLevel)% of the final damage dealt
 
 Shields, when blocking damage pulls entities in a (5 * enchantLevel) block radius and gives them the freezing effect for (3 * enchantLevel) seconds
 
+**Cleaving (III)**
+
+Axes, adds 1 + (1 * enchantLevel) damages and (1 * enchantLevel) seconds of shield stunning
+
 ## License
 Meßy's Enchants © 2026 by MessyPrincy is licensed under CC BY-NC-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/ 
 You may use and modify this mod as you wish as long as you are not monitizing any aspect of it.

@@ -7,7 +7,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Map;
 
 public class EnchantUtils {
-    public static int getLevelOfEnchantment(ItemStack item, TypedKey<Enchantment> enchantment) {
+    public static int getLevel(ItemStack item, TypedKey<Enchantment> enchantment) {
         if (item == null || enchantment == null) return 0;
 
         Map<Enchantment, Integer> itemEnchantments = item.getEnchantments();

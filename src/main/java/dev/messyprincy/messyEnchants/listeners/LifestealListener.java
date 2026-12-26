@@ -12,6 +12,8 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class LifestealListener implements Listener {
+    private static final double HEAL_PERCENT_PER_LEVEL = 0.05;
+
     @EventHandler(ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         Entity entity = e.getDamager();
@@ -21,12 +23,12 @@ public class LifestealListener implements Listener {
         if (damageCause != EntityDamageEvent.DamageCause.ENTITY_ATTACK &&
                 damageCause != EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK) return;
 
-        ItemStack item = damager.getWeapon();
-        int level = EnchantUtils.getLevelOfEnchantment(item, EnchantKeys.LIFESTEAL);
+        ItemStack weapon = damager.getWeapon();
+        int level = EnchantUtils.getLevel(weapon, EnchantKeys.LIFESTEAL);
         if (level < 1) return;
 
         double damage = e.getFinalDamage();
-        double healAmount = damage * (0.05 * level);
+        double healAmount = damage * (HEAL_PERCENT_PER_LEVEL * level);
         damager.heal(healAmount);
 
         Particle.HEART.builder()

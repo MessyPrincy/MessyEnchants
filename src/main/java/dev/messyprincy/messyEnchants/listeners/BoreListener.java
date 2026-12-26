@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BoreListener implements Listener {
+    private static final int UNBREAKABLE_HARDNESS = -1;
     private static final List<Player> players = new ArrayList<>();
 
     @EventHandler
@@ -24,7 +25,7 @@ public class BoreListener implements Listener {
         if (players.contains(player)) return;
 
         ItemStack item = player.getInventory().getItemInMainHand();
-        int level = EnchantUtils.getLevelOfEnchantment(item, EnchantKeys.BORE);
+        int level = EnchantUtils.getLevel(item, EnchantKeys.BORE);
         if (level < 1) return;
 
         Block block = e.getBlock();
@@ -39,7 +40,7 @@ public class BoreListener implements Listener {
         blocks.forEach(b -> {
                     if (b.isPreferredTool(item)) {
                         if (b.getType().isAir()) return;
-                        if (b.getType().getHardness() == -1) return;
+                        if (b.getType().getHardness() == UNBREAKABLE_HARDNESS) return;
 
                         player.breakBlock(b);
                     }
