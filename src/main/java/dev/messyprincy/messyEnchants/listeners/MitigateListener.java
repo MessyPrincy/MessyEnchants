@@ -43,6 +43,8 @@ public class MitigateListener implements Listener {
         double reducedDamaged = e.getFinalDamage();
         double trueDamage = finalDamage - reducedDamaged;
 
+        if (trueDamage >= 0) return;
+
         DamageType trueDamageType = RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE).get(DamageKeys.TRUE_DAMAGE);
         DamageSource damageSource = DamageSource.builder(trueDamageType).build();
 
