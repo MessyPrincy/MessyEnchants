@@ -22,7 +22,7 @@ public class PullListener implements Listener {
     private static final double PULL_PERCENTAGE = 0.3;
 
     @SuppressWarnings("deprecation")
-    @EventHandler
+    @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         Entity entity = e.getEntity();
         if (!(entity instanceof Player player)) return;

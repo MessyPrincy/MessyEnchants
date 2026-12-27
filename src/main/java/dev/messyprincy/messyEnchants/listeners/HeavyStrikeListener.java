@@ -34,6 +34,7 @@ public class HeavyStrikeListener implements Listener {
         AttributeInstance attackSpeed = entity.getAttribute(Attribute.ATTACK_SPEED);
         if (attackSpeed == null) return;
 
+        if (SPEED_KEY == null) return;
         attackSpeed.removeModifier(SPEED_KEY);
 
         int level = EnchantUtils.getLevel(change.newItem(), EnchantKeys.HEAVY_STRIKE);

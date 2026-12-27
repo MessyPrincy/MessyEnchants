@@ -1,7 +1,8 @@
 package dev.messyprincy.messyEnchants;
 
-import dev.messyprincy.messyEnchants.damage.DamageKeys;
+import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
+import dev.messyprincy.messyEnchants.items.ItemKeys;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
@@ -17,6 +18,8 @@ import io.papermc.paper.registry.keys.tags.EnchantmentTagKeys;
 import io.papermc.paper.registry.keys.tags.ItemTypeTagKeys;
 import io.papermc.paper.registry.set.RegistrySet;
 import io.papermc.paper.tag.PostFlattenTagRegistrar;
+import io.papermc.paper.tag.PreFlattenTagRegistrar;
+import io.papermc.paper.tag.TagEntry;
 import net.kyori.adventure.text.Component;
 import org.bukkit.damage.DamageEffect;
 import org.bukkit.damage.DamageScaling;
@@ -24,10 +27,11 @@ import org.bukkit.damage.DamageType;
 import org.bukkit.damage.DeathMessageType;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.EquipmentSlotGroup;
+import org.bukkit.inventory.ItemType;
 
 import java.util.Set;
 
-
+@SuppressWarnings("UnstableApiUsage")
 class MessyEnchantsBootstrap implements PluginBootstrap {
     private static final EnchantmentRegistryEntry.EnchantmentCost MIN_1 = EnchantmentRegistryEntry.EnchantmentCost.of(41, 0);
     private static final EnchantmentRegistryEntry.EnchantmentCost MAX_1 = EnchantmentRegistryEntry.EnchantmentCost.of(91, 0);
@@ -39,21 +43,20 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
     @Override
     public void bootstrap(final BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.ENCHANTMENT), event -> {
-            registerAllEnchantments(event.registry(), event);
-        });
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.ENCHANTMENT),
+                event -> registerAllEnchantments(event.registry(), event));
 
-        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.DAMAGE_TYPE), event -> {
-            registerAllDamages(event.registry(), event);
-        });
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.DAMAGE_TYPE),
+                event -> registerAllDamages(event.registry(), event));
 
-        context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.ENCHANTMENT), event -> {
-            registerAllTags(RegistryKey.ENCHANTMENT, event.registrar());
-        });
+        context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.preFlatten(RegistryKey.ITEM),
+                event -> registerItemTags(event.registrar()));
 
-        context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.DAMAGE_TYPE), event -> {
-            registerAllTags(RegistryKey.DAMAGE_TYPE, event.registrar());
-        });
+        context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.ENCHANTMENT),
+                event -> registerEnchantmentTags(event.registrar()));
+
+        context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.DAMAGE_TYPE),
+                event -> registerDamageTypeTags(event.registrar()));
     }
 
     private void registerAllEnchantments(WritableRegistry<Enchantment, EnchantmentRegistryEntry.Builder> registry,
@@ -154,6 +157,18 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .maximumCost(MAX_3)
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
         );
+
+        registry.register(
+                EnchantKeys.PERFECTION,
+                b -> b.description(Component.text("Perfection"))
+                        .supportedItems(event.getOrCreateTag(ItemKeys.CRITICAL_WEAPONS))
+                        .anvilCost(1)
+                        .maxLevel(1)
+                        .weight(1)
+                        .minimumCost(MIN_1)
+                        .maximumCost(MAX_1)
+                        .activeSlots(EquipmentSlotGroup.MAINHAND)
+        );
     }
 
     private void registerAllDamages(WritableRegistry<DamageType, DamageTypeRegistryEntry.Builder> registry,
@@ -177,70 +192,48 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
         );
     }
 
-    private void registerAllTags(RegistryKey key, PostFlattenTagRegistrar registrar) {
-        if (key == RegistryKey.ENCHANTMENT) {
-            registrar.addToTag(
-                    EnchantmentTagKeys.IN_ENCHANTING_TABLE,
-                    Set.of(EnchantKeys.LIFESTEAL,
-                            EnchantKeys.PULL,
-                            EnchantKeys.CLEAVING,
-                            EnchantKeys.MITIGATE)
-            );
+    private void registerItemTags(PreFlattenTagRegistrar<ItemType> registrar) {
+        registrar.addToTag(ItemKeys.CRITICAL_WEAPONS, Set.of(
+                TagEntry.tagEntry(ItemTypeTagKeys.HOES),
+                TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_SHARP_WEAPON),
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT),
+                TagEntry.valueEntry(ItemTypeKeys.MACE)));
+    }
 
-            registrar.addToTag(
-                    EnchantmentTagKeys.ON_MOB_SPAWN_EQUIPMENT,
-                    Set.of(EnchantKeys.LIFESTEAL,
-                            EnchantKeys.CLEAVING,
-                            EnchantKeys.MITIGATE)
-            );
+    private void registerEnchantmentTags(PostFlattenTagRegistrar<Enchantment> registrar) {
+        registrar.addToTag(EnchantmentTagKeys.IN_ENCHANTING_TABLE,
+                Set.of(
+                EnchantKeys.LIFESTEAL,
+                EnchantKeys.PULL,
+                EnchantKeys.CLEAVING,
+                EnchantKeys.MITIGATE));
 
-            registrar.addToTag(
-                    EnchantmentTagKeys.TRADEABLE,
-                    Set.of(EnchantKeys.CLEAVING,
-                            EnchantKeys.EXECUTE,
-                            EnchantKeys.HEAVY_STRIKE)
-            );
+        registrar.addToTag(EnchantmentTagKeys.ON_MOB_SPAWN_EQUIPMENT,
+                Set.of(
+                EnchantKeys.LIFESTEAL,
+                EnchantKeys.CLEAVING,
+                EnchantKeys.MITIGATE));
 
-            registrar.addToTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE,
-                    Set.of(EnchantKeys.CLEAVING)
-            );
-        }
-        if (key == RegistryKey.DAMAGE_TYPE) {
-            registrar.addToTag(
-                    DamageTypeTagKeys.BYPASSES_ARMOR,
-                    Set.of(DamageKeys.TRUE_DAMAGE)
-            );
+        registrar.addToTag(EnchantmentTagKeys.TRADEABLE,
+                Set.of(
+                EnchantKeys.CLEAVING,
+                EnchantKeys.EXECUTE,
+                EnchantKeys.HEAVY_STRIKE));
 
-            registrar.addToTag(
-                    DamageTypeTagKeys.BYPASSES_EFFECTS,
-                    Set.of(DamageKeys.TRUE_DAMAGE)
-            );
+        registrar.addToTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE, Set.of(EnchantKeys.CLEAVING));
+    }
 
-            registrar.addToTag(
-                    DamageTypeTagKeys.BYPASSES_COOLDOWN,
-                    Set.of(DamageKeys.TRUE_DAMAGE,
-                            DamageKeys.DIRECT_DAMAGE)
-            );
+    private void registerDamageTypeTags(PostFlattenTagRegistrar<DamageType> registrar) {
+        var trueOnly = Set.of(DamageKeys.TRUE_DAMAGE);
 
-            registrar.addToTag(
-                    DamageTypeTagKeys.NO_KNOCKBACK,
-                    Set.of(DamageKeys.TRUE_DAMAGE)
-            );
+        registrar.addToTag(DamageTypeTagKeys.BYPASSES_ARMOR, trueOnly);
+        registrar.addToTag(DamageTypeTagKeys.BYPASSES_EFFECTS, trueOnly);
+        registrar.addToTag(DamageTypeTagKeys.NO_KNOCKBACK, trueOnly);
+        registrar.addToTag(DamageTypeTagKeys.ALWAYS_HURTS_ENDER_DRAGONS, trueOnly);
+        registrar.addToTag(DamageTypeTagKeys.AVOIDS_GUARDIAN_THORNS, trueOnly);
+        registrar.addToTag(DamageTypeTagKeys.NO_IMPACT, trueOnly);
 
-            registrar.addToTag(
-                    DamageTypeTagKeys.ALWAYS_HURTS_ENDER_DRAGONS,
-                    Set.of(DamageKeys.TRUE_DAMAGE)
-            );
-
-            registrar.addToTag(
-                    DamageTypeTagKeys.AVOIDS_GUARDIAN_THORNS,
-                    Set.of(DamageKeys.TRUE_DAMAGE)
-            );
-
-            registrar.addToTag(
-                    DamageTypeTagKeys.NO_IMPACT,
-                    Set.of(DamageKeys.TRUE_DAMAGE)
-            );
-        }
+        registrar.addToTag(DamageTypeTagKeys.BYPASSES_COOLDOWN,
+                Set.of(DamageKeys.TRUE_DAMAGE, DamageKeys.DIRECT_DAMAGE));
     }
 }

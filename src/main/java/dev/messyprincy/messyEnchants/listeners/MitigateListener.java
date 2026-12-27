@@ -1,14 +1,10 @@
 package dev.messyprincy.messyEnchants.listeners;
 
 import dev.messyprincy.messyEnchants.MessyEnchants;
-import dev.messyprincy.messyEnchants.damage.DamageKeys;
-import dev.messyprincy.messyEnchants.damage.DamageUtils;
+import dev.messyprincy.messyEnchants.damages.DamageKeys;
+import dev.messyprincy.messyEnchants.damages.DamageUtils;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
-import io.papermc.paper.registry.RegistryAccess;
-import io.papermc.paper.registry.RegistryKey;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
@@ -25,6 +21,7 @@ public class MitigateListener implements Listener {
     private static final int DAMAGE_TICKS = 3;
     private static final int MINECRAFT_TICK_BETWEEN_DAMAGE_TICK = 20;
 
+    @SuppressWarnings({"deprecation", "UnstableApiUsage"})
     @EventHandler (ignoreCancelled = true, priority = EventPriority.HIGH)
     public void onEntityDamage(EntityDamageEvent e) {
         Entity entity = e.getEntity();

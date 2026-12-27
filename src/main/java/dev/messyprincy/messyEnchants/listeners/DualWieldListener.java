@@ -1,8 +1,8 @@
 package dev.messyprincy.messyEnchants.listeners;
 
 import dev.messyprincy.messyEnchants.MessyEnchants;
-import dev.messyprincy.messyEnchants.damage.DamageKeys;
-import dev.messyprincy.messyEnchants.damage.DamageUtils;
+import dev.messyprincy.messyEnchants.damages.DamageKeys;
+import dev.messyprincy.messyEnchants.damages.DamageUtils;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import org.bukkit.entity.Entity;
@@ -16,6 +16,7 @@ import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 
 public class DualWieldListener implements Listener {
+    @SuppressWarnings("UnstableApiUsage")
     @EventHandler (priority = EventPriority.NORMAL)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         Entity damager = e.getDamager();
@@ -43,7 +44,7 @@ public class DualWieldListener implements Listener {
 
         double secondHit = e.getDamage() / 2;
 
-        livingDamaged.getScheduler().runDelayed(MessyEnchants.instance, scheduledTask -> {
+        livingDamaged.getScheduler().runDelayed(MessyEnchants.instance, _ -> {
             if (livingDamaged.isDead()) return;
             livingDamaged.damage(secondHit, DamageUtils.getDamageSource(DamageKeys.DIRECT_DAMAGE));
         }, null, 10);

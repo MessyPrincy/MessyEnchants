@@ -19,7 +19,7 @@ Axes, adds 1 + (1 * enchantLevel) damage and (1 * enchantLevel) seconds of shiel
 
 **Mitigate (V)**
 
-Chestplates, (8 * enchantLevel)% of final damage taken that is redistributed over 3 seconds
+Chestplates, (8 * enchantLevel)% of final damage taken is redistributed over 3 seconds
 
 **Execute (V)**
 
@@ -32,6 +32,10 @@ Hoes, if you are wielding the same two weapons that are Dual Wield enchanted, yo
 **Heavy Strike (III)**
 
 Hoes, grant your weapon (1 * enchantLevel) damage in exchange for -(25 * enchantLevel)% attack speed
+
+**Perfection (I)**
+
+Any weapon, grants a flat (25 * enchantLevel)% critical damage increase
 
 ## License
 Meßy's Enchants © 2026 by MessyPrincy is licensed under CC BY-NC-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/ 

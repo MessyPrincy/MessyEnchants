@@ -17,7 +17,7 @@ public class CleavingListener implements Listener {
     private static final int BASE_COOLDOWN = 100;
     private static final int TICKS_COOLDOWN_PER_LEVEL = 20;
 
-    @EventHandler
+    @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         Entity damagerEntity = e.getDamager();
         if (!(damagerEntity instanceof Damageable damager)) return;

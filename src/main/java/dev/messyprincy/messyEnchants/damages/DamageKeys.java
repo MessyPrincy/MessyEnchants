@@ -1,4 +1,4 @@
-package dev.messyprincy.messyEnchants.damage;
+package dev.messyprincy.messyEnchants.damages;
 
 import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.TypedKey;
