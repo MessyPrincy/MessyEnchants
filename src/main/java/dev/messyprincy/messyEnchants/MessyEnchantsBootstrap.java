@@ -29,6 +29,8 @@ import java.util.Set;
 
 
 class MessyEnchantsBootstrap implements PluginBootstrap {
+    private static final EnchantmentRegistryEntry.EnchantmentCost MIN_1 = EnchantmentRegistryEntry.EnchantmentCost.of(41, 0);
+    private static final EnchantmentRegistryEntry.EnchantmentCost MAX_1 = EnchantmentRegistryEntry.EnchantmentCost.of(91, 0);
     private static final EnchantmentRegistryEntry.EnchantmentCost MIN_3 = EnchantmentRegistryEntry.EnchantmentCost.of(15, 9);
     private static final EnchantmentRegistryEntry.EnchantmentCost MAX_3 = EnchantmentRegistryEntry.EnchantmentCost.of(65, 9);
     private static final EnchantmentRegistryEntry.EnchantmentCost MIN_5 = EnchantmentRegistryEntry.EnchantmentCost.of(5, 8);
@@ -63,8 +65,8 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .anvilCost(1)
                         .maxLevel(1)
                         .weight(10)
-                        .minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(41, 0))
-                        .maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(91, 0))
+                        .minimumCost(MIN_1)
+                        .maximumCost(MAX_1)
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
         );
 
@@ -116,6 +118,42 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .maximumCost(MAX_5)
                         .activeSlots(EquipmentSlotGroup.CHEST)
         );
+
+        registry.register(
+                EnchantKeys.EXECUTE,
+                b -> b.description(Component.text("Execute"))
+                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.HOES))
+                        .anvilCost(1)
+                        .maxLevel(5)
+                        .weight(2)
+                        .minimumCost(MIN_5)
+                        .maximumCost(MAX_5)
+                        .activeSlots(EquipmentSlotGroup.MAINHAND)
+        );
+
+        registry.register(
+                EnchantKeys.DUAL_WIELD,
+                b -> b.description(Component.text("Dual Wield"))
+                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.HOES))
+                        .anvilCost(1)
+                        .maxLevel(1)
+                        .weight(1)
+                        .minimumCost(MIN_1)
+                        .maximumCost(MAX_1)
+                        .activeSlots(EquipmentSlotGroup.HAND)
+        );
+
+        registry.register(
+                EnchantKeys.HEAVY_STRIKE,
+                b -> b.description(Component.text("Heavy Strike"))
+                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.HOES))
+                        .anvilCost(1)
+                        .maxLevel(3)
+                        .weight(5)
+                        .minimumCost(MIN_3)
+                        .maximumCost(MAX_3)
+                        .activeSlots(EquipmentSlotGroup.MAINHAND)
+        );
     }
 
     private void registerAllDamages(WritableRegistry<DamageType, DamageTypeRegistryEntry.Builder> registry,
@@ -127,6 +165,15 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .deathMessageType(DeathMessageType.DEFAULT)
                         .exhaustion(0.1F)
                         .messageId("true")
+        );
+
+        registry.register(
+                DamageKeys.DIRECT_DAMAGE,
+                b -> b.damageEffect(DamageEffect.HURT)
+                        .damageScaling(DamageScaling.NEVER)
+                        .deathMessageType(DeathMessageType.DEFAULT)
+                        .exhaustion(0.1F)
+                        .messageId("direct")
         );
     }
 
@@ -149,7 +196,8 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
             registrar.addToTag(
                     EnchantmentTagKeys.TRADEABLE,
-                    Set.of(EnchantKeys.CLEAVING)
+                    Set.of(EnchantKeys.CLEAVING,
+                            EnchantKeys.EXECUTE)
             );
 
             registrar.addToTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE,
@@ -169,7 +217,8 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
             registrar.addToTag(
                     DamageTypeTagKeys.BYPASSES_COOLDOWN,
-                    Set.of(DamageKeys.TRUE_DAMAGE)
+                    Set.of(DamageKeys.TRUE_DAMAGE,
+                            DamageKeys.DIRECT_DAMAGE)
             );
 
             registrar.addToTag(
