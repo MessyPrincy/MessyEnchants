@@ -47,7 +47,7 @@ public class HeavyStrikeListener implements Listener {
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
-    public void onAttack(EntityDamageByEntityEvent e) {
+    public void onEntityDamageByEntityEvent(EntityDamageByEntityEvent e) {
         if (e.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
         if (!(e.getDamager() instanceof LivingEntity livingDamager)) return;
 

@@ -197,7 +197,8 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
             registrar.addToTag(
                     EnchantmentTagKeys.TRADEABLE,
                     Set.of(EnchantKeys.CLEAVING,
-                            EnchantKeys.EXECUTE)
+                            EnchantKeys.EXECUTE,
+                            EnchantKeys.HEAVY_STRIKE)
             );
 
             registrar.addToTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE,

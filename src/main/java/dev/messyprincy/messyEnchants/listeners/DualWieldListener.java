@@ -2,14 +2,9 @@ package dev.messyprincy.messyEnchants.listeners;
 
 import dev.messyprincy.messyEnchants.MessyEnchants;
 import dev.messyprincy.messyEnchants.damage.DamageKeys;
+import dev.messyprincy.messyEnchants.damage.DamageUtils;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
-import io.papermc.paper.registry.RegistryAccess;
-import io.papermc.paper.registry.RegistryKey;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
@@ -44,16 +39,13 @@ public class DualWieldListener implements Listener {
         int offLevel = EnchantUtils.getLevel(off, EnchantKeys.DUAL_WIELD);
         if (mainLevel < 1 || offLevel < 1) return;
 
-        DamageType directDamageType = RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE).get(DamageKeys.DIRECT_DAMAGE);
-        DamageSource damageSource = DamageSource.builder(directDamageType).build();
-
         off.damage(1, livingDamaged);
 
         double secondHit = e.getDamage() / 2;
 
         livingDamaged.getScheduler().runDelayed(MessyEnchants.instance, scheduledTask -> {
             if (livingDamaged.isDead()) return;
-            livingDamaged.damage(secondHit, damageSource);
+            livingDamaged.damage(secondHit, DamageUtils.getDamageSource(DamageKeys.DIRECT_DAMAGE));
         }, null, 10);
 
     }

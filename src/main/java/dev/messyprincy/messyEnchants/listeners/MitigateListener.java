@@ -2,6 +2,7 @@ package dev.messyprincy.messyEnchants.listeners;
 
 import dev.messyprincy.messyEnchants.MessyEnchants;
 import dev.messyprincy.messyEnchants.damage.DamageKeys;
+import dev.messyprincy.messyEnchants.damage.DamageUtils;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import io.papermc.paper.registry.RegistryAccess;
@@ -29,6 +30,8 @@ public class MitigateListener implements Listener {
         Entity entity = e.getEntity();
         if (!(entity instanceof LivingEntity livingEntity)) return;
 
+        if (e.getDamage(EntityDamageEvent.DamageModifier.BLOCKING) <= 0) return;
+
         if (e.getDamageSource().getDamageType().is(DamageKeys.TRUE_DAMAGE)) return;
 
         EntityEquipment equipment = livingEntity.getEquipment();
@@ -43,11 +46,6 @@ public class MitigateListener implements Listener {
         double reducedDamaged = e.getFinalDamage();
         double trueDamage = finalDamage - reducedDamaged;
 
-        if (trueDamage <= 0) return;
-
-        DamageType trueDamageType = RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE).get(DamageKeys.TRUE_DAMAGE);
-        DamageSource damageSource = DamageSource.builder(trueDamageType).build();
-
         AtomicInteger damageTicks = new AtomicInteger(DAMAGE_TICKS);
 
         livingEntity.getScheduler().runAtFixedRate(MessyEnchants.instance, scheduledTask -> {
@@ -58,7 +56,7 @@ public class MitigateListener implements Listener {
             int noDamageTick = livingEntity.getNoDamageTicks();
             double lastDamage = livingEntity.getLastDamage();
 
-            livingEntity.damage(trueDamage/DAMAGE_TICKS, damageSource);
+            livingEntity.damage(trueDamage/DAMAGE_TICKS, DamageUtils.getDamageSource(DamageKeys.TRUE_DAMAGE));
             if (damageTicks.decrementAndGet() < 1) {
                 scheduledTask.cancel();
             }
