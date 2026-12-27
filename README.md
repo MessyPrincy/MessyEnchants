@@ -37,6 +37,11 @@ Hoes, grant your weapon (1 * enchantLevel) damage in exchange for -(25 * enchant
 
 Critical Weapons, grants a flat (25 * enchantLevel)% critical damage increase
 
+**Insight (III)**
+
+Critical Weapons, grants a flat multiplier of +(25 * enchantLevels)% of the dropped experience. 
+Exclusive with Looting
+
 ## Changed Vanilla Enchants
 
 **Looting (III)**
@@ -47,15 +52,15 @@ Now applies to all Critical Weapons
 
 **True Damage**
 
-always_hurts_ender_dragon, avoid_guardian_thorns, bypasses_armor, bypasses_cooldown, bypasses_effects, no_knockback, no_impact
+#always_hurts_ender_dragon, #avoid_guardian_thorns, #bypasses_armor, #bypasses_cooldown, #bypasses_effects, #no_knockback, #no_impact
 
 **Direct Damage**
 
-bypasses_cooldown
+#bypasses_cooldown
 
 **Critical Weapons**
 
-enchantable_sharp_weapons, hoes, mace, trident
+#enchantable_sharp_weapons, #hoes, #mace, #trident
 
 ## License
 Meßy's Enchants © 2026 by MessyPrincy is licensed under CC BY-NC-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/ 

@@ -15,6 +15,7 @@ public final class EnchantKeys {
     public static final TypedKey<Enchantment> DUAL_WIELD = eKey("dual_wield");
     public static final TypedKey<Enchantment> HEAVY_STRIKE = eKey("heavy_strike");
     public static final TypedKey<Enchantment> PERFECTION = eKey("perfection");
+    public static final TypedKey<Enchantment> INSIGHT = eKey("insight");
 
     private static TypedKey<Enchantment> eKey(String name) {
         return TypedKey.create(RegistryKey.ENCHANTMENT, Key.key("messyenchants", name));

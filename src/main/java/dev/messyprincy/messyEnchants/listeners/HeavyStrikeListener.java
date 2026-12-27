@@ -1,5 +1,6 @@
 package dev.messyprincy.messyEnchants.listeners;
 
+import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import io.papermc.paper.event.entity.EntityEquipmentChangedEvent;
@@ -49,6 +50,8 @@ public class HeavyStrikeListener implements Listener {
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
     public void onEntityDamageByEntityEvent(EntityDamageByEntityEvent e) {
+        if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
+
         if (e.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
         if (!(e.getDamager() instanceof LivingEntity livingDamager)) return;
 

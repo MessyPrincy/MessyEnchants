@@ -20,7 +20,7 @@ public class DamageUtils {
         return DamageSource.builder(damageType).withCausingEntity(entity).withDirectEntity(entity).build();
     }
 
-    private static DamageType getOrThrowDamageType (TypedKey<DamageType> damageTypedKey) {
+    public static DamageType getOrThrowDamageType (TypedKey<DamageType> damageTypedKey) {
         return RegistryAccess.registryAccess().getRegistry(RegistryKey.DAMAGE_TYPE).getOrThrow(damageTypedKey);
     }
 }

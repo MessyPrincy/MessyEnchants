@@ -19,12 +19,12 @@ public class DualWieldListener implements Listener {
     @SuppressWarnings("UnstableApiUsage")
     @EventHandler (priority = EventPriority.NORMAL)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
+        if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
+
         Entity damager = e.getDamager();
         Entity entity = e.getEntity();
         if (!(damager instanceof LivingEntity livingDamager)) return;
         if (!(entity instanceof LivingEntity livingDamaged)) return;
-
-        if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
 
         EntityDamageEvent.DamageCause damageCause = e.getCause();
         if (damageCause != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;

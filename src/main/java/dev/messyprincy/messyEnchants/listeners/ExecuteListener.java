@@ -1,5 +1,6 @@
 package dev.messyprincy.messyEnchants.listeners;
 
+import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import org.bukkit.attribute.Attribute;
@@ -20,6 +21,8 @@ public class ExecuteListener implements Listener {
 
     @EventHandler (priority = EventPriority.LOW, ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
+        if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
+
         Entity damager = e.getDamager();
         Entity entity = e.getEntity();
         if (!(damager instanceof LivingEntity livingDamager)) return;
