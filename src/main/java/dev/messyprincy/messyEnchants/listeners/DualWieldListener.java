@@ -46,7 +46,7 @@ public class DualWieldListener implements Listener {
 
         livingDamaged.getScheduler().runDelayed(MessyEnchants.instance, _ -> {
             if (livingDamaged.isDead()) return;
-            livingDamaged.damage(secondHit, DamageUtils.getDamageSource(DamageKeys.DIRECT_DAMAGE));
+            livingDamaged.damage(secondHit, DamageUtils.getDamageSource(DamageKeys.DIRECT_DAMAGE, damager));
         }, null, 10);
 
     }

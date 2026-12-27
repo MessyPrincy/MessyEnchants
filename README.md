@@ -19,7 +19,7 @@ Axes, adds 1 + (1 * enchantLevel) damage and (1 * enchantLevel) seconds of shiel
 
 **Mitigate (V)**
 
-Chestplates, (8 * enchantLevel)% of final damage taken is redistributed over 3 seconds
+Chestplates, (8 * enchantLevel)% of final damage taken is redistributed over 3 seconds (with True Damage)
 
 **Execute (V)**
 
@@ -27,7 +27,7 @@ Hoes, gives up to (100 * enchantLevel)% damage boost based on the target's missi
 
 **Dual Wield (I)**
 
-Hoes, if you are wielding the same two weapons that are Dual Wield enchanted, you strike the target once more with 50% of your damage
+Hoes, if you are wielding the same two weapons that are Dual Wield enchanted, you strike the target once more with 50% of your damage (with Direct Damage)
 
 **Heavy Strike (III)**
 
@@ -35,7 +35,27 @@ Hoes, grant your weapon (1 * enchantLevel) damage in exchange for -(25 * enchant
 
 **Perfection (I)**
 
-Any weapon, grants a flat (25 * enchantLevel)% critical damage increase
+Critical Weapons, grants a flat (25 * enchantLevel)% critical damage increase
+
+## Changed Vanilla Enchants
+
+**Looting (III)**
+
+Now applies to all Critical Weapons
+
+### Added Damage Types, and Item Tags
+
+**True Damage**
+
+always_hurts_ender_dragon, avoid_guardian_thorns, bypasses_armor, bypasses_cooldown, bypasses_effects, no_knockback, no_impact
+
+**Direct Damage**
+
+bypasses_cooldown
+
+**Critical Weapons**
+
+enchantable_sharp_weapons, hoes, mace, trident
 
 ## License
 Meßy's Enchants © 2026 by MessyPrincy is licensed under CC BY-NC-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/4.0/ 

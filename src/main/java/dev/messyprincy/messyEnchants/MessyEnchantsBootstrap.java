@@ -10,8 +10,10 @@ import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.data.DamageTypeRegistryEntry;
 import io.papermc.paper.registry.data.EnchantmentRegistryEntry;
 import io.papermc.paper.registry.event.RegistryComposeEvent;
+import io.papermc.paper.registry.event.RegistryEntryAddEvent;
 import io.papermc.paper.registry.event.RegistryEvents;
 import io.papermc.paper.registry.event.WritableRegistry;
+import io.papermc.paper.registry.keys.EnchantmentKeys;
 import io.papermc.paper.registry.keys.ItemTypeKeys;
 import io.papermc.paper.registry.keys.tags.DamageTypeTagKeys;
 import io.papermc.paper.registry.keys.tags.EnchantmentTagKeys;
@@ -43,11 +45,15 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
     @Override
     public void bootstrap(final BootstrapContext context) {
+        context.getLifecycleManager().registerEventHandler(RegistryEvents.entryAdd(RegistryKey.ENCHANTMENT)
+                .newHandler(this::entryAddEnchantments)
+                .filter(EnchantmentKeys.LOOTING));
+
         context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.ENCHANTMENT),
-                event -> registerAllEnchantments(event.registry(), event));
+                event -> composeEnchantments(event.registry(), event));
 
         context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.DAMAGE_TYPE),
-                event -> registerAllDamages(event.registry(), event));
+                event -> composeDamages(event.registry(), event));
 
         context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.preFlatten(RegistryKey.ITEM),
                 event -> registerItemTags(event.registrar()));
@@ -57,10 +63,16 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
         context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.DAMAGE_TYPE),
                 event -> registerDamageTypeTags(event.registrar()));
+
     }
 
-    private void registerAllEnchantments(WritableRegistry<Enchantment, EnchantmentRegistryEntry.Builder> registry,
-                                         RegistryComposeEvent<Enchantment, EnchantmentRegistryEntry.Builder> event) {
+    private void entryAddEnchantments(RegistryEntryAddEvent<Enchantment, EnchantmentRegistryEntry.Builder> event) {
+        event.builder()
+                .supportedItems(event.getOrCreateTag(ItemKeys.CRITICAL_WEAPONS));
+    }
+
+    private void composeEnchantments(WritableRegistry<Enchantment, EnchantmentRegistryEntry.Builder> registry,
+                                     RegistryComposeEvent<Enchantment, EnchantmentRegistryEntry.Builder> event) {
         registry.register(
                 EnchantKeys.BORE,
                 b -> b.description(Component.text("Bore"))
@@ -171,8 +183,8 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
         );
     }
 
-    private void registerAllDamages(WritableRegistry<DamageType, DamageTypeRegistryEntry.Builder> registry,
-                                    RegistryComposeEvent<DamageType, DamageTypeRegistryEntry.Builder> event) {
+    private void composeDamages(WritableRegistry<DamageType, DamageTypeRegistryEntry.Builder> registry,
+                                RegistryComposeEvent<DamageType, DamageTypeRegistryEntry.Builder> event) {
         registry.register(
                 DamageKeys.TRUE_DAMAGE,
                 b -> b.damageEffect(DamageEffect.HURT)
