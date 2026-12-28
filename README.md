@@ -68,6 +68,10 @@ Now applies to Trident, exclusive with Punch
 
 Now applies to Trident, exclusive with Knockback
 
+**Riptide (III)**
+
+Added dry-dashing by crouching. Half of the normal riptide speed, consumes hunger
+
 **Impaling (V)**
 
 Removed bonus damage to aquatic mobs. The throw of the trident now deals a bonus (0.5 * enchantLevel) damage and deals a bonus of (4 * enchantLevel) damage, linearly scaling over 64 blocks
