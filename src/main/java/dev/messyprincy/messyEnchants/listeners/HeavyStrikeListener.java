@@ -27,7 +27,7 @@ public class HeavyStrikeListener implements Listener {
     private static final double DAMAGE_PER_LEVEL = 1;
 
     @EventHandler
-    public void onEquipmentChange(EntityEquipmentChangedEvent e) {
+    public void onEntityEquipmentChangedEvent(EntityEquipmentChangedEvent e) {
         var change = e.getEquipmentChanges().get(EquipmentSlot.HAND);
         if (change == null) return;
 

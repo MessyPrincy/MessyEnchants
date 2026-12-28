@@ -7,6 +7,7 @@ import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import io.papermc.paper.registry.RegistryKey;
+import io.papermc.paper.registry.TypedKey;
 import io.papermc.paper.registry.data.DamageTypeRegistryEntry;
 import io.papermc.paper.registry.data.EnchantmentRegistryEntry;
 import io.papermc.paper.registry.event.RegistryComposeEvent;
@@ -19,6 +20,7 @@ import io.papermc.paper.registry.keys.tags.DamageTypeTagKeys;
 import io.papermc.paper.registry.keys.tags.EnchantmentTagKeys;
 import io.papermc.paper.registry.keys.tags.ItemTypeTagKeys;
 import io.papermc.paper.registry.set.RegistrySet;
+import io.papermc.paper.registry.tag.TagKey;
 import io.papermc.paper.tag.PostFlattenTagRegistrar;
 import io.papermc.paper.tag.PreFlattenTagRegistrar;
 import io.papermc.paper.tag.TagEntry;
@@ -46,10 +48,10 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
     @Override
     public void bootstrap(final BootstrapContext context) {
-        context.getLifecycleManager().registerEventHandler(RegistryEvents.entryAdd(RegistryKey.ENCHANTMENT)
-                .newHandler(this::entryAddEnchantments)
-                .filter(EnchantmentKeys.LOOTING));
-
+        expandSupportedItems(context, EnchantmentKeys.LOOTING, ItemKeys.ALL_WEAPONS);
+        expandSupportedItems(context, EnchantmentKeys.SHARPNESS, ItemKeys.SHARPNESS_ITEMS);
+        expandSupportedItems(context, EnchantmentKeys.SMITE, ItemKeys.SMITE_BANE_ITEMS);
+        expandSupportedItems(context, EnchantmentKeys.BANE_OF_ARTHROPODS, ItemKeys.SMITE_BANE_ITEMS);
         context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.ENCHANTMENT),
                 event -> composeEnchantments(event.registry(), event));
 
@@ -67,9 +69,14 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
     }
 
-    private void entryAddEnchantments(RegistryEntryAddEvent<Enchantment, EnchantmentRegistryEntry.Builder> event) {
-        event.builder()
-                .supportedItems(event.getOrCreateTag(ItemKeys.CRITICAL_WEAPONS));
+    private void expandSupportedItems(BootstrapContext context,
+                                      TypedKey<Enchantment> enchantment,
+                                      TagKey<ItemType> items) {
+        context.getLifecycleManager().registerEventHandler(
+                RegistryEvents.entryAdd(RegistryKey.ENCHANTMENT)
+                        .newHandler(event -> event.builder()
+                                .supportedItems(event.getOrCreateTag(items)))
+                        .filter(enchantment));
     }
 
     private void composeEnchantments(WritableRegistry<Enchantment, EnchantmentRegistryEntry.Builder> registry,
@@ -186,7 +193,7 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
         registry.register(
                 EnchantKeys.INSIGHT,
                 b -> b.description(Component.text("Insight"))
-                        .supportedItems(event.getOrCreateTag(ItemKeys.CRITICAL_WEAPONS))
+                        .supportedItems(event.getOrCreateTag(ItemKeys.ALL_WEAPONS))
                         .anvilCost(1)
                         .maxLevel(3)
                         .weight(1)
@@ -221,9 +228,25 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
     private void registerItemTags(PreFlattenTagRegistrar<ItemType> registrar) {
         registrar.addToTag(ItemKeys.CRITICAL_WEAPONS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.HOES),
+                TagEntry.tagEntry(ItemTypeTagKeys.SWORDS),
+                TagEntry.tagEntry(ItemTypeTagKeys.AXES),
+                TagEntry.valueEntry(ItemTypeKeys.MACE)
+        ));
+
+        registrar.addToTag(ItemKeys.ALL_WEAPONS, Set.of(
+                TagEntry.tagEntry(ItemTypeTagKeys.HOES),
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_SHARP_WEAPON),
                 TagEntry.valueEntry(ItemTypeKeys.TRIDENT),
-                TagEntry.valueEntry(ItemTypeKeys.MACE)));
+                TagEntry.valueEntry(ItemTypeKeys.MACE)
+        ));
+
+        registrar.addToTag(ItemKeys.SHARPNESS_ITEMS, Set.of(
+                TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_SHARP_WEAPON),
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
+
+        registrar.addToTag(ItemKeys.SMITE_BANE_ITEMS, Set.of(
+                TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_WEAPON),
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
     }
 
     private void registerEnchantmentTags(PostFlattenTagRegistrar<Enchantment> registrar) {
@@ -234,7 +257,8 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         EnchantKeys.MITIGATE,
                         EnchantKeys.PULL,
                         EnchantKeys.EXECUTE,
-                        EnchantKeys.HEAVY_STRIKE));
+                        EnchantKeys.HEAVY_STRIKE,
+                        EnchantKeys.INSIGHT));
 
         registrar.addToTag(EnchantmentTagKeys.ON_MOB_SPAWN_EQUIPMENT,
                 Set.of(

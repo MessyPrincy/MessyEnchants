@@ -39,14 +39,39 @@ Critical Weapons, grants a flat (25 * enchantLevel)% critical damage increase
 
 **Insight (III)**
 
-Critical Weapons, grants a flat multiplier of +(25 * enchantLevels)% of the dropped experience. 
+All Weapons, grants a flat multiplier of +(25 * enchantLevels)% of the dropped experience. 
 Exclusive with Looting
 
 ## Changed Vanilla Enchants
 
 **Looting (III)**
 
-Now applies to all Critical Weapons
+Now applies to All Weapons
+
+**Sharpness (V)**
+
+Now applies to Trident
+
+**Smite (V)**
+
+Now applies to Trident
+
+**Bane of Arthropods (V)**
+
+Now applies to Trident
+
+**Impaling (V)**
+
+Removed bonus damage to aquatic mobs. The throw of the trident now deals a bonus (0.5 * enchantLevel) damage and deals a maximum of (4 * enchantLevel) damage per the thrown distance over 64 blocks
+
+**Channeling (I)**
+Now has a 25% chance of triggering in clear weather and 50% chance of triggering in rainy weather
+
+## Changed Vanilla Items
+
+**Trident**
+
+Now deals a bonus 2.5 damage to mobs in water or in rain. Has the default attack of a spear. Max range: 4.5, Min range: 2. Attack damage: 8. Attack speed: 0.95
 
 ### Added Damage Types, and Item Tags
 
@@ -59,6 +84,10 @@ Now applies to all Critical Weapons
 #bypasses_cooldown
 
 **Critical Weapons**
+
+#swords, #axes, #hoes, #mace
+
+**All Weapons**
 
 #enchantable_sharp_weapons, #hoes, #mace, #trident
 
