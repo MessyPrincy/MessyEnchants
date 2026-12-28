@@ -62,9 +62,10 @@ Now applies to Trident
 
 **Impaling (V)**
 
-Removed bonus damage to aquatic mobs. The throw of the trident now deals a bonus (0.5 * enchantLevel) damage and deals a maximum of (4 * enchantLevel) damage per the thrown distance over 64 blocks
+Removed bonus damage to aquatic mobs. The throw of the trident now deals a bonus (0.5 * enchantLevel) damage and deals a bonus of (4 * enchantLevel) damage, linearly scaling over 64 blocks
 
 **Channeling (I)**
+
 Now has a 25% chance of triggering in clear weather and 50% chance of triggering in rainy weather
 
 ## Changed Vanilla Items
