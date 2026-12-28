@@ -23,10 +23,8 @@ public class ExecuteListener implements Listener {
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
 
-        Entity damager = e.getDamager();
-        Entity entity = e.getEntity();
-        if (!(damager instanceof LivingEntity livingDamager)) return;
-        if (!(entity instanceof LivingEntity livingDamaged)) return;
+        if (!(e.getDamager() instanceof LivingEntity livingDamager)) return;
+        if (!(e.getEntity() instanceof LivingEntity livingDamaged)) return;
 
         EntityDamageEvent.DamageCause damageCause = e.getCause();
         if (damageCause != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;

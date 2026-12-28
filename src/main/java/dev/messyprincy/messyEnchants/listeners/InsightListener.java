@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 public class InsightListener implements Listener {
     private static final double MULTIPLIER_PER_LEVEL = 0.25;
 
-    @EventHandler
+    @EventHandler (ignoreCancelled = true)
     public void onEntityDeath(EntityDeathEvent e) {
         if (e.getEntity() instanceof Player) return;
 

@@ -5,7 +5,6 @@ import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.damages.DamageUtils;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -24,8 +23,7 @@ public class MitigateListener implements Listener {
     @SuppressWarnings({"deprecation", "UnstableApiUsage"})
     @EventHandler (ignoreCancelled = true, priority = EventPriority.HIGH)
     public void onEntityDamage(EntityDamageEvent e) {
-        Entity entity = e.getEntity();
-        if (!(entity instanceof LivingEntity livingEntity)) return;
+        if (!(e.getEntity() instanceof LivingEntity livingEntity)) return;
 
         if (e.getDamage(EntityDamageEvent.DamageModifier.BLOCKING) <= 0) return;
 

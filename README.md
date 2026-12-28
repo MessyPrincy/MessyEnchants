@@ -60,6 +60,14 @@ Now applies to Trident
 
 Now applies to Trident
 
+**Knockback (II)**
+
+Now applies to Trident, exclusive with Punch
+
+**Punch (II)**
+
+Now applies to Trident, exclusive with Knockback
+
 **Impaling (V)**
 
 Removed bonus damage to aquatic mobs. The throw of the trident now deals a bonus (0.5 * enchantLevel) damage and deals a bonus of (4 * enchantLevel) damage, linearly scaling over 64 blocks

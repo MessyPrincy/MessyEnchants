@@ -19,8 +19,7 @@ public class CleavingListener implements Listener {
 
     @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
-        Entity damagerEntity = e.getDamager();
-        if (!(damagerEntity instanceof Damageable damager)) return;
+        if (!(e.getDamager() instanceof Damageable damager)) return;
 
         EntityDamageEvent.DamageCause damageCause = e.getCause();
         if (damageCause != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;

@@ -18,7 +18,7 @@ public class BoreListener implements Listener {
     private static final int UNBREAKABLE_HARDNESS = -1;
     private static final List<Player> players = new ArrayList<>();
 
-    @EventHandler
+    @EventHandler (ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent e) {
         Player player = e.getPlayer();
         if (player.getGameMode() != GameMode.SURVIVAL) return;

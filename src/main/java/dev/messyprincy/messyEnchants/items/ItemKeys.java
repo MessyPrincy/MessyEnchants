@@ -10,6 +10,9 @@ public class ItemKeys {
     public static final TagKey<ItemType> ALL_WEAPONS = iTag("all_weapons");
     public static final TagKey<ItemType> SHARPNESS_ITEMS = iTag("sharpness_items");
     public static final TagKey<ItemType> SMITE_BANE_ITEMS = iTag("smite_bane_items");
+    public static final TagKey<ItemType> KNOCKBACK_ITEMS = iTag("smite_bane_items");
+    public static final TagKey<ItemType> PUNCH_ITEMS = iTag("smite_bane_items");
+
 
     private static TagKey<ItemType> iTag(String name) {
         return TagKey.create(RegistryKey.ITEM, Key.key("messyenchants", name));

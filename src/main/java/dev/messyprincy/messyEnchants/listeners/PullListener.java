@@ -24,8 +24,7 @@ public class PullListener implements Listener {
     @SuppressWarnings("deprecation")
     @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
-        Entity entity = e.getEntity();
-        if (!(entity instanceof Player player)) return;
+        if (!(e.getEntity() instanceof Player player)) return;
         if (!player.isBlocking()) return;
         if (e.getDamage(EntityDamageEvent.DamageModifier.BLOCKING) >= 0) return;
 

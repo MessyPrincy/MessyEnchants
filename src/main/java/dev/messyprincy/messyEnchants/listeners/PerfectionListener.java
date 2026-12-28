@@ -20,8 +20,7 @@ public class PerfectionListener implements Listener {
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
 
-        Entity damager = e.getDamager();
-        if (!(damager instanceof LivingEntity livingDamager)) return;
+        if (!(e.getDamager() instanceof LivingEntity livingDamager)) return;
 
         if (!e.isCritical()) return;
 

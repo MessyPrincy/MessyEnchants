@@ -64,11 +64,10 @@ public class TridentReworkListener implements Listener {
                         .build());
     }
 
-    @EventHandler
+    @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         Entity damager = e.getDamager();
-        Entity entity = e.getEntity();
-        if (!(entity instanceof LivingEntity damaged)) return;
+        if (!(e.getEntity() instanceof LivingEntity damaged)) return;
 
         boolean isAquatic = Tag.ENTITY_TYPES_AQUATIC.isTagged(damaged.getType());
 

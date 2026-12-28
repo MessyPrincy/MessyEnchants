@@ -4,7 +4,6 @@ import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import org.bukkit.Particle;
 import org.bukkit.entity.Damageable;
-import org.bukkit.entity.Entity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -14,10 +13,9 @@ import org.bukkit.inventory.ItemStack;
 public class LifestealListener implements Listener {
     private static final double HEAL_PERCENT_PER_LEVEL = 0.05;
 
-    @EventHandler(ignoreCancelled = true)
+    @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
-        Entity entity = e.getDamager();
-        if (!(entity instanceof Damageable damager)) return;
+        if (!(e.getDamager() instanceof Damageable damager)) return;
 
         EntityDamageEvent.DamageCause damageCause = e.getCause();
         if (damageCause != EntityDamageEvent.DamageCause.ENTITY_ATTACK &&

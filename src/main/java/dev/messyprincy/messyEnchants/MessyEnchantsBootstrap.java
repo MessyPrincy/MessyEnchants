@@ -52,6 +52,8 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
         expandSupportedItems(context, EnchantmentKeys.SHARPNESS, ItemKeys.SHARPNESS_ITEMS);
         expandSupportedItems(context, EnchantmentKeys.SMITE, ItemKeys.SMITE_BANE_ITEMS);
         expandSupportedItems(context, EnchantmentKeys.BANE_OF_ARTHROPODS, ItemKeys.SMITE_BANE_ITEMS);
+        expandSupportedItems(context, EnchantmentKeys.KNOCKBACK, ItemKeys.KNOCKBACK_ITEMS);
+        expandSupportedItems(context, EnchantmentKeys.PUNCH, ItemKeys.PUNCH_ITEMS);
         context.getLifecycleManager().registerEventHandler(RegistryEvents.compose(RegistryKey.ENCHANTMENT),
                 event -> composeEnchantments(event.registry(), event));
 
@@ -66,6 +68,12 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
         context.getLifecycleManager().registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.DAMAGE_TYPE),
                 event -> registerDamageTypeTags(event.registrar()));
+
+        context.getLifecycleManager().registerEventHandler(
+                RegistryEvents.entryAdd(RegistryKey.ENCHANTMENT)
+                        .newHandler(event -> event.builder()
+                                .exclusiveWith(RegistrySet.keySet(EnchantmentKeys.PUNCH)))
+                        .filter(EnchantmentKeys.KNOCKBACK));
 
     }
 
@@ -230,15 +238,13 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                 TagEntry.tagEntry(ItemTypeTagKeys.HOES),
                 TagEntry.tagEntry(ItemTypeTagKeys.SWORDS),
                 TagEntry.tagEntry(ItemTypeTagKeys.AXES),
-                TagEntry.valueEntry(ItemTypeKeys.MACE)
-        ));
+                TagEntry.valueEntry(ItemTypeKeys.MACE)));
 
         registrar.addToTag(ItemKeys.ALL_WEAPONS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.HOES),
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_SHARP_WEAPON),
                 TagEntry.valueEntry(ItemTypeKeys.TRIDENT),
-                TagEntry.valueEntry(ItemTypeKeys.MACE)
-        ));
+                TagEntry.valueEntry(ItemTypeKeys.MACE)));
 
         registrar.addToTag(ItemKeys.SHARPNESS_ITEMS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_SHARP_WEAPON),
@@ -246,6 +252,14 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
         registrar.addToTag(ItemKeys.SMITE_BANE_ITEMS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_WEAPON),
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
+
+        registrar.addToTag(ItemKeys.KNOCKBACK_ITEMS, Set.of(
+                TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_MELEE_WEAPON),
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
+
+        registrar.addToTag(ItemKeys.PUNCH_ITEMS, Set.of(
+                TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_BOW),
                 TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
     }
 

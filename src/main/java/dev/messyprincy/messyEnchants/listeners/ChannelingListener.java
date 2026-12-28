@@ -2,7 +2,6 @@ package dev.messyprincy.messyEnchants.listeners;
 
 import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Trident;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -13,12 +12,9 @@ import java.util.concurrent.ThreadLocalRandom;
 public class ChannelingListener implements Listener {
     private static final int CHANCE_OF_LIGHTNING = 25;
 
-    @EventHandler
+    @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
-        Entity entity = e.getEntity();
-        Entity damager = e.getDamager();
-
-        if (!(damager instanceof Trident trident)) return;
+        if (!(e.getDamager() instanceof Trident trident)) return;
 
         int level = trident.getItemStack().getEnchantmentLevel(Enchantment.CHANNELING);
         if (level < 1) return;
@@ -31,7 +27,7 @@ public class ChannelingListener implements Listener {
         int lightningStrike = world.isClearWeather() ? CHANCE_OF_LIGHTNING : CHANCE_OF_LIGHTNING * 2;
 
         if (lightningStrike > random) {
-            world.strikeLightning(entity.getLocation());
+            world.strikeLightning(e.getEntity().getLocation());
         }
     }
 }

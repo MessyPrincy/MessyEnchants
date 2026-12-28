@@ -5,7 +5,6 @@ import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.damages.DamageUtils;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -17,14 +16,12 @@ import org.bukkit.inventory.ItemStack;
 
 public class DualWieldListener implements Listener {
     @SuppressWarnings("UnstableApiUsage")
-    @EventHandler (priority = EventPriority.NORMAL)
+    @EventHandler (ignoreCancelled = true, priority = EventPriority.NORMAL)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
 
-        Entity damager = e.getDamager();
-        Entity entity = e.getEntity();
-        if (!(damager instanceof LivingEntity livingDamager)) return;
-        if (!(entity instanceof LivingEntity livingDamaged)) return;
+        if (!(e.getDamager() instanceof LivingEntity livingDamager)) return;
+        if (!(e.getEntity() instanceof LivingEntity livingDamaged)) return;
 
         EntityDamageEvent.DamageCause damageCause = e.getCause();
         if (damageCause != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
@@ -46,7 +43,7 @@ public class DualWieldListener implements Listener {
 
         livingDamaged.getScheduler().runDelayed(MessyEnchants.instance, _ -> {
             if (livingDamaged.isDead()) return;
-            livingDamaged.damage(secondHit, DamageUtils.getDamageSource(DamageKeys.DIRECT_DAMAGE, damager));
+            livingDamaged.damage(secondHit, DamageUtils.getDamageSource(DamageKeys.DIRECT_DAMAGE, livingDamager));
         }, null, 10);
 
     }

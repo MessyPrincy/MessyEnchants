@@ -2,8 +2,6 @@ package dev.messyprincy.messyEnchants.listeners;
 
 import org.bukkit.Location;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
 import org.bukkit.entity.Trident;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -14,11 +12,9 @@ public class ImpalingListener implements Listener {
     private static final double BONUS_DISTANCE_MAX_DAMAGE_PER_LEVEL = 4;
     private static final double MAX_DISTANCE = 64;
 
-    @EventHandler
+    @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
-        Entity entity = e.getDamager();
-
-        if (!(entity instanceof Trident trident)) return;
+        if (!(e.getDamager() instanceof Trident trident)) return;
 
         int level = trident.getItemStack().getEnchantmentLevel(Enchantment.IMPALING);
         if (level < 1) return;
