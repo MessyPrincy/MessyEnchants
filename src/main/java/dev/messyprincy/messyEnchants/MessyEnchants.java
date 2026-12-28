@@ -23,6 +23,7 @@ public final class MessyEnchants extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new TridentReworkListener(), instance);
         getServer().getPluginManager().registerEvents(new ImpalingListener(), instance);
         getServer().getPluginManager().registerEvents(new ChannelingListener(), instance);
+        getServer().getPluginManager().registerEvents(new HoeReworkListener(), instance);
     }
 
     @Override
