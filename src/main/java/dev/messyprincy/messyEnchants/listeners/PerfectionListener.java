@@ -3,6 +3,7 @@ package dev.messyprincy.messyEnchants.listeners;
 import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
@@ -18,7 +19,9 @@ public class PerfectionListener implements Listener {
 
     @EventHandler (priority = EventPriority.LOW, ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
-        if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
+        DamageType damageType = e.getDamageSource().getDamageType();
+        if (damageType.is(DamageKeys.DIRECT_DAMAGE) ||
+        damageType.is(DamageKeys.TRUE_DAMAGE)) return;
 
         if (!(e.getDamager() instanceof LivingEntity livingDamager)) return;
 

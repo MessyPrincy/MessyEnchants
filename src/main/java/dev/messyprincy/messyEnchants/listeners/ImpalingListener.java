@@ -9,7 +9,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public class ImpalingListener implements Listener {
     private static final double BASE_DAMAGE_PER_LEVEL = 0.5;
-    private static final double BONUS_DISTANCE_MAX_DAMAGE_PER_LEVEL = 4;
+    private static final double BONUS_DISTANCE_MAX_DAMAGE_PER_LEVEL = 8;
     private static final double MAX_DISTANCE = 64;
 
     @EventHandler (ignoreCancelled = true)

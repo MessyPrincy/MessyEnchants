@@ -1,8 +1,10 @@
 package dev.messyprincy.messyEnchants.listeners;
 
+import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import io.papermc.paper.event.player.PlayerShieldDisableEvent;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -19,6 +21,10 @@ public class CleavingListener implements Listener {
 
     @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
+        DamageType damageType = e.getDamageSource().getDamageType();
+        if (damageType.is(DamageKeys.DIRECT_DAMAGE) ||
+                damageType.is(DamageKeys.TRUE_DAMAGE)) return;
+
         if (!(e.getDamager() instanceof Damageable damager)) return;
 
         EntityDamageEvent.DamageCause damageCause = e.getCause();

@@ -19,11 +19,11 @@ Axes, adds 1 + (1 * enchantLevel) damage and (1 * enchantLevel) seconds of shiel
 
 **Mitigate (V)**
 
-Chestplates, (8 * enchantLevel)% of final damage taken is redistributed over 3 seconds (with True Damage)
+Chestplates, (8 * enchantLevel)% of final damage (If higher than 1) taken is redistributed over 3 seconds (with True Damage)
 
 **Execute (V)**
 
-Hoes, gives up to (100 * enchantLevel)% damage boost based on the target's missing health
+Hoes, gives up to (40 * enchantLevel)% damage boost based on the target's missing health
 
 **Dual Wield (I)**
 
@@ -74,7 +74,7 @@ Added dry-dashing by crouching. Half of the normal riptide speed, consumes hunge
 
 **Impaling (V)**
 
-Removed bonus damage to aquatic mobs. The throw of the trident now deals a bonus (0.5 * enchantLevel) damage and deals a bonus of (4 * enchantLevel) damage, linearly scaling over 64 blocks
+Removed bonus damage to aquatic mobs. The throw of the trident now deals a bonus (0.5 * enchantLevel) damage and deals a bonus of (8 * enchantLevel) damage, linearly scaling over 64 blocks
 
 **Channeling (I)**
 
@@ -88,7 +88,7 @@ Now deals a bonus 2.5 damage to targets in water or in rain. Has the default att
 
 **Hoes**
 
-Now deals 2 damage but a range of 2
+Now deals 3 damage but a range of 2. Attacks from the hoe cause the target bleed for 3 (0.3 for players) True Damage over 6 seconds
 
 ### Added Damage Types, and Item Tags
 

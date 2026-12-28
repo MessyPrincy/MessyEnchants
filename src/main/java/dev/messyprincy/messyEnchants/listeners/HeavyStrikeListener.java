@@ -8,6 +8,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -50,7 +51,9 @@ public class HeavyStrikeListener implements Listener {
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
     public void onEntityDamageByEntityEvent(EntityDamageByEntityEvent e) {
-        if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
+        DamageType damageType = e.getDamageSource().getDamageType();
+        if (damageType.is(DamageKeys.DIRECT_DAMAGE) ||
+                damageType.is(DamageKeys.TRUE_DAMAGE)) return;
 
         if (e.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
         if (!(e.getDamager() instanceof LivingEntity livingDamager)) return;

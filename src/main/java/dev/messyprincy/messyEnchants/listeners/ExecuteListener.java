@@ -5,7 +5,7 @@ import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
-import org.bukkit.entity.Entity;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -17,11 +17,13 @@ import org.bukkit.inventory.ItemStack;
 
 
 public class ExecuteListener implements Listener {
-    private static final double DAMAGE_INCREASE_PER_LEVEL = 1.0;
+    private static final double DAMAGE_INCREASE_PER_LEVEL = 0.4;
 
     @EventHandler (priority = EventPriority.LOW, ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
-        if (e.getDamageSource().getDamageType().is(DamageKeys.DIRECT_DAMAGE)) return;
+        DamageType damageType = e.getDamageSource().getDamageType();
+        if (damageType.is(DamageKeys.DIRECT_DAMAGE) ||
+                damageType.is(DamageKeys.TRUE_DAMAGE)) return;
 
         if (!(e.getDamager() instanceof LivingEntity livingDamager)) return;
         if (!(e.getEntity() instanceof LivingEntity livingDamaged)) return;

@@ -13,6 +13,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class MitigateListener implements Listener {
@@ -25,7 +26,7 @@ public class MitigateListener implements Listener {
     public void onEntityDamage(EntityDamageEvent e) {
         if (!(e.getEntity() instanceof LivingEntity livingEntity)) return;
 
-        if (e.getDamage(EntityDamageEvent.DamageModifier.BLOCKING) <= 0) return;
+        if (e.getDamage(EntityDamageEvent.DamageModifier.BLOCKING) < 0) return;
 
         if (e.getDamageSource().getDamageType().is(DamageKeys.TRUE_DAMAGE)) return;
 
@@ -37,15 +38,17 @@ public class MitigateListener implements Listener {
         if (level < 1) return;
 
         double finalDamage = e.getFinalDamage();
+        if (finalDamage < 1) return;
+
         e.setDamage(e.getDamage() - (e.getDamage() * (PERCENT_PER_LEVEL * level)));
         double reducedDamaged = e.getFinalDamage();
         double trueDamage = finalDamage - reducedDamaged;
 
         AtomicInteger damageTicks = new AtomicInteger(DAMAGE_TICKS);
 
-        livingEntity.getScheduler().runAtFixedRate(MessyEnchants.instance, scheduledTask -> {
+        livingEntity.getScheduler().runAtFixedRate(MessyEnchants.instance, mitigateTask -> {
             if (livingEntity.isDead()) {
-                scheduledTask.cancel();
+                mitigateTask.cancel();
                 return;
             }
             int noDamageTick = livingEntity.getNoDamageTicks();
@@ -53,7 +56,7 @@ public class MitigateListener implements Listener {
 
             livingEntity.damage(trueDamage/DAMAGE_TICKS, DamageUtils.getDamageSource(DamageKeys.TRUE_DAMAGE));
             if (damageTicks.decrementAndGet() < 1) {
-                scheduledTask.cancel();
+                mitigateTask.cancel();
             }
 
             livingEntity.setNoDamageTicks(noDamageTick);
