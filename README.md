@@ -86,6 +86,10 @@ Now has a 25% chance of triggering in clear weather and 50% chance of triggering
 
 Now deals a bonus 2.5 damage to targets in water or in rain. Has the default attack of a spear. Max range: 4.5, Min range: 2. Attack damage: 8. Attack speed: 0.95
 
+**Hoes**
+
+Now deals 2 damage but a range of 2
+
 ### Added Damage Types, and Item Tags
 
 **True Damage**
