@@ -7,7 +7,7 @@ Pickaxes, mines in a 3x3x(enchantLevel) radius
 
 **Lifesteal (III)**
 
-Swords & Spears, heals for (5 * enchantLevel)% of the final damage dealt
+Swords, Spears & Trident, heals for (5 * enchantLevel)% of the final damage dealt
 
 **Pull (III)**
 

@@ -104,7 +104,7 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
         registry.register(
                 EnchantKeys.LIFESTEAL,
                 b -> b.description(Component.text("Lifesteal"))
-                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.ENCHANTABLE_MELEE_WEAPON))
+                        .supportedItems(event.getOrCreateTag(ItemKeys.LIFESTEAL_ITEMS))
                         .anvilCost(1)
                         .maxLevel(3)
                         .weight(1)
@@ -238,29 +238,40 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                 TagEntry.tagEntry(ItemTypeTagKeys.HOES),
                 TagEntry.tagEntry(ItemTypeTagKeys.SWORDS),
                 TagEntry.tagEntry(ItemTypeTagKeys.AXES),
-                TagEntry.valueEntry(ItemTypeKeys.MACE)));
+                TagEntry.valueEntry(ItemTypeKeys.MACE)
+        ));
 
         registrar.addToTag(ItemKeys.ALL_WEAPONS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.HOES),
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_SHARP_WEAPON),
                 TagEntry.valueEntry(ItemTypeKeys.TRIDENT),
-                TagEntry.valueEntry(ItemTypeKeys.MACE)));
+                TagEntry.valueEntry(ItemTypeKeys.MACE)
+        ));
 
         registrar.addToTag(ItemKeys.SHARPNESS_ITEMS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_SHARP_WEAPON),
-                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)
+        ));
 
         registrar.addToTag(ItemKeys.SMITE_BANE_ITEMS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_WEAPON),
-                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)
+        ));
 
         registrar.addToTag(ItemKeys.KNOCKBACK_ITEMS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_MELEE_WEAPON),
-                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)
+        ));
 
         registrar.addToTag(ItemKeys.PUNCH_ITEMS, Set.of(
                 TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_BOW),
-                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)));
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)
+        ));
+
+        registrar.addToTag(ItemKeys.LIFESTEAL_ITEMS, Set.of(
+                TagEntry.tagEntry(ItemTypeTagKeys.ENCHANTABLE_MELEE_WEAPON),
+                TagEntry.valueEntry(ItemTypeKeys.TRIDENT)
+        ));
     }
 
     private void registerEnchantmentTags(PostFlattenTagRegistrar<Enchantment> registrar) {
