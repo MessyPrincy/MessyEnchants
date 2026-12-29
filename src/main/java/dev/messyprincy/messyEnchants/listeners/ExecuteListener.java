@@ -17,6 +17,7 @@ import org.bukkit.inventory.EntityEquipment;
 public class ExecuteListener implements Listener {
     private static final double DAMAGE_INCREASE_PER_LEVEL = 0.4;
 
+    @SuppressWarnings("UnstableApiUsage")
     @EventHandler (priority = EventPriority.LOW, ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         DamageType damageType = e.getDamageSource().getDamageType();

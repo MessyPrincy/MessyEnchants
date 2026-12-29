@@ -52,6 +52,7 @@ public class MitigateListener implements Listener {
             double lastDamage = livingEntity.getLastDamage();
 
             livingEntity.damage(trueDamage/DAMAGE_TICKS, DamageUtils.getDamageSource(DamageKeys.TRUE_DAMAGE));
+
             if (damageTicks.decrementAndGet() < 1) {
                 mitigateTask.cancel();
             }

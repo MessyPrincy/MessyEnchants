@@ -15,7 +15,8 @@ Shield, when blocking damage pulls entities in a (5 * enchantLevel) block radius
 
 **Cleaving (III)**
 
-Axes, adds 1 + (1 * enchantLevel) damage and (1 * enchantLevel) seconds of shield stunning
+Axes, adds 1 + (1 * enchantLevel) damage and (1 * enchantLevel) seconds of shield stunning. 
+Exclusive with exclusive_set_damage and put in the exclusive_set_damage
 
 **Mitigate (V)**
 
@@ -23,11 +24,13 @@ Chestplates, (8 * enchantLevel)% of final damage (If higher than 1) taken is red
 
 **Execute (V)**
 
-Hoes, grants up to (40 * enchantLevel)% damage boost based on the target's missing health. Exclusive with Giant Slayer
+Hoes, grants up to (40 * enchantLevel)% damage boost based on the target's missing health. 
+Exclusive with exclusive_set_damage and put in the exclusive_set_damage
 
 **Giant Slayer (V)**
 
-Hoes, grant up to (15 * enchantLevel)% damage boost if the target has more health. Exclusive with Execute
+Hoes, grant up to (15 * enchantLevel)% damage boost if the target has more health. 
+Exclusive with exclusive_set_damage and put in the exclusive_set_damage
 
 **Dual Wield (I)**
 
@@ -41,6 +44,10 @@ Critical Weapons, grants a flat (25 * enchantLevel)% critical damage increase
 
 All Weapons, grants a flat multiplier of +(25 * enchantLevels)% of the dropped experience. 
 Exclusive with Looting
+
+**Cave Fisher (V)**
+
+Fishing rod, has a (12 * enchantLevel)% chance of catching an ore instead of a fish when fishing in a cave, or below y40. Rarer ores chances and amount with levels
 
 ## Changed Vanilla Enchants
 
@@ -62,11 +69,13 @@ Now applies to Trident
 
 **Knockback (II)**
 
-Now applies to Trident, exclusive with Punch
+Now applies to Trident. 
+Exclusive with Punch
 
 **Punch (II)**
 
-Now applies to Trident, exclusive with Knockback
+Now applies to Trident. 
+Exclusive with Knockback
 
 **Riptide (III)**
 

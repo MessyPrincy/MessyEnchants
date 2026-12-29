@@ -30,6 +30,6 @@ public class PunchListener implements Listener {
         push.normalize().multiply(strength).setY(0.1);
 
         target.getScheduler().run(MessyEnchants.instance,
-                task -> target.setVelocity(target.getVelocity().add(push)), null);
+                _ -> target.setVelocity(target.getVelocity().add(push)), null);
     }
 }

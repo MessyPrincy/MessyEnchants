@@ -11,7 +11,6 @@ import io.papermc.paper.registry.TypedKey;
 import io.papermc.paper.registry.data.DamageTypeRegistryEntry;
 import io.papermc.paper.registry.data.EnchantmentRegistryEntry;
 import io.papermc.paper.registry.event.RegistryComposeEvent;
-import io.papermc.paper.registry.event.RegistryEntryAddEvent;
 import io.papermc.paper.registry.event.RegistryEvents;
 import io.papermc.paper.registry.event.WritableRegistry;
 import io.papermc.paper.registry.keys.EnchantmentKeys;
@@ -19,13 +18,13 @@ import io.papermc.paper.registry.keys.ItemTypeKeys;
 import io.papermc.paper.registry.keys.tags.DamageTypeTagKeys;
 import io.papermc.paper.registry.keys.tags.EnchantmentTagKeys;
 import io.papermc.paper.registry.keys.tags.ItemTypeTagKeys;
+import io.papermc.paper.registry.set.RegistryKeySet;
 import io.papermc.paper.registry.set.RegistrySet;
 import io.papermc.paper.registry.tag.TagKey;
 import io.papermc.paper.tag.PostFlattenTagRegistrar;
 import io.papermc.paper.tag.PreFlattenTagRegistrar;
 import io.papermc.paper.tag.TagEntry;
 import net.kyori.adventure.text.Component;
-import org.bukkit.Registry;
 import org.bukkit.damage.DamageEffect;
 import org.bukkit.damage.DamageScaling;
 import org.bukkit.damage.DamageType;
@@ -33,6 +32,7 @@ import org.bukkit.damage.DeathMessageType;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemType;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Set;
 
@@ -47,7 +47,7 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
 
 
     @Override
-    public void bootstrap(final BootstrapContext context) {
+    public void bootstrap(final @NonNull BootstrapContext context) {
         expandSupportedItems(context, EnchantmentKeys.LOOTING, ItemKeys.ALL_WEAPONS);
         expandSupportedItems(context, EnchantmentKeys.SHARPNESS, ItemKeys.SHARPNESS_ITEMS);
         expandSupportedItems(context, EnchantmentKeys.SMITE, ItemKeys.SMITE_BANE_ITEMS);
@@ -95,7 +95,7 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.PICKAXES))
                         .anvilCost(1)
                         .maxLevel(1)
-                        .weight(10)
+                        .weight(1)
                         .minimumCost(MIN_1)
                         .maximumCost(MAX_1)
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
@@ -212,6 +212,18 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
                         .exclusiveWith(event.getOrCreateTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE))
         );
+
+        registry.register(
+                EnchantKeys.CAVE_FISHER,
+                b -> b.description(Component.text("Cave Fisher"))
+                        .supportedItems(RegistrySet.keySet(ItemTypeKeys.FISHING_ROD))
+                        .anvilCost(1)
+                        .maxLevel(5)
+                        .weight(10)
+                        .minimumCost(MIN_5)
+                        .maximumCost(MAX_5)
+                        .activeSlots(EquipmentSlotGroup.MAINHAND)
+        );
     }
 
     private void composeDamages(WritableRegistry<DamageType, DamageTypeRegistryEntry.Builder> registry,
@@ -285,20 +297,24 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         EnchantKeys.PULL,
                         EnchantKeys.EXECUTE,
                         EnchantKeys.GIANT_SLAYER,
-                        EnchantKeys.INSIGHT));
+                        EnchantKeys.INSIGHT,
+                        EnchantKeys.CAVE_FISHER));
 
         registrar.addToTag(EnchantmentTagKeys.ON_MOB_SPAWN_EQUIPMENT,
                 Set.of(
                         EnchantKeys.LIFESTEAL,
                         EnchantKeys.CLEAVING,
-                        EnchantKeys.MITIGATE));
+                        EnchantKeys.MITIGATE,
+                        EnchantKeys.CAVE_FISHER));
 
         registrar.addToTag(EnchantmentTagKeys.TRADEABLE,
                 Set.of(
                         EnchantKeys.EXECUTE,
                         EnchantKeys.CLEAVING,
                         EnchantKeys.GIANT_SLAYER,
-                        EnchantKeys.INSIGHT));
+                        EnchantKeys.INSIGHT,
+                        EnchantKeys.CAVE_FISHER,
+                        EnchantKeys.MITIGATE));
 
         registrar.addToTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE, Set.of(
                 EnchantKeys.CLEAVING,

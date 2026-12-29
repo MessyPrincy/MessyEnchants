@@ -1,10 +1,8 @@
 package dev.messyprincy.messyEnchants.listeners;
 
-import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import org.bukkit.Particle;
-import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Trident;
 import org.bukkit.event.EventHandler;
@@ -18,10 +16,6 @@ public class LifestealListener implements Listener {
 
     @EventHandler (priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
-        DamageType damageType = e.getDamageSource().getDamageType();
-        if (damageType.is(DamageKeys.DIRECT_DAMAGE) ||
-                damageType.is(DamageKeys.TRUE_DAMAGE)) return;
-
         EntityDamageEvent.DamageCause damageCause = e.getCause();
         if (damageCause != EntityDamageEvent.DamageCause.ENTITY_ATTACK &&
                 damageCause != EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK &&

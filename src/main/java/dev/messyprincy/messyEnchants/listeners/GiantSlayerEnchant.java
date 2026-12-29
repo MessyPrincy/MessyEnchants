@@ -16,6 +16,7 @@ import org.bukkit.inventory.EntityEquipment;
 public class GiantSlayerEnchant implements Listener {
     private static final double DAMAGE_PER_LEVEL = 0.15;
 
+    @SuppressWarnings("UnstableApiUsage")
     @EventHandler (ignoreCancelled = true, priority = EventPriority.LOW)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         DamageType damageType = e.getDamageSource().getDamageType();

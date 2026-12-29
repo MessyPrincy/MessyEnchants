@@ -19,6 +19,7 @@ public class CleavingListener implements Listener {
     private static final int BASE_COOLDOWN = 100;
     private static final int TICKS_COOLDOWN_PER_LEVEL = 20;
 
+    @SuppressWarnings("UnstableApiUsage")
     @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         DamageType damageType = e.getDamageSource().getDamageType();

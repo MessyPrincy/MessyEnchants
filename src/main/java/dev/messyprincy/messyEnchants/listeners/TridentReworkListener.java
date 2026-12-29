@@ -29,7 +29,7 @@ public class TridentReworkListener implements Listener {
     private static final double TRIDENT_ATTACK_SPEED = 0.95;
     private static final double TRIDENT_BONUS_WATER_DAMAGE = 2.5;
 
-    @EventHandler
+    @EventHandler (ignoreCancelled = true)
     public void onEntityEquipmentChanged(EntityEquipmentChangedEvent e) {
         var change = e.getEquipmentChanges().get(EquipmentSlot.HAND);
         if (change == null) return;

@@ -1,5 +1,6 @@
 package dev.messyprincy.messyEnchants.listeners;
 
+import com.destroystokyo.paper.ParticleBuilder;
 import dev.messyprincy.messyEnchants.MessyEnchants;
 import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.damages.DamageUtils;
@@ -10,7 +11,7 @@ import io.papermc.paper.datacomponent.item.SwingAnimation;
 import io.papermc.paper.event.entity.EntityEquipmentChangedEvent;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Tag;
+import org.bukkit.Particle;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.damage.DamageType;
@@ -26,6 +27,7 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.EquipmentSlotGroup;
 import org.bukkit.inventory.ItemStack;
 
+import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -87,6 +89,7 @@ public class HoeReworkListener implements Listener {
                         .build());
     }
 
+    @SuppressWarnings({"UnstableApiUsage", "deprecation"})
     @EventHandler (ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         DamageType damageType = e.getDamageSource().getDamageType();
@@ -107,15 +110,10 @@ public class HoeReworkListener implements Listener {
         AtomicInteger damageTicks = new AtomicInteger(DAMAGE_TICKS);
 
         UUID uuid = damaged.getUniqueId();
-        if (bleedingEntity.containsKey(uuid)) {
-            bleedingEntity.get(uuid).set(DAMAGE_TICKS);
-            return;
-        }
-
-        bleedingEntity.put(uuid, damageTicks);
-        Runnable onRetired = () -> bleedingEntity.remove(uuid);
+        if (handleBleedingMap(uuid, damageTicks)) return;
 
         double tickDamage = damaged instanceof Player ? stats.damage/10 : stats.damage;
+        Runnable onRetired = () -> bleedingEntity.remove(uuid);
 
         damaged.getScheduler().runAtFixedRate(MessyEnchants.instance, bleedTask -> {
             if (damaged.isDead()) {
@@ -126,7 +124,9 @@ public class HoeReworkListener implements Listener {
             int noDamageTick = damaged.getNoDamageTicks();
             double lastDamage = damaged.getLastDamage();
 
-            damaged.damage(tickDamage/DAMAGE_TICKS, DamageUtils.getDamageSource(DamageKeys.TRUE_DAMAGE));
+            damaged.damage(tickDamage/DAMAGE_TICKS, DamageUtils.getDamageSource(DamageKeys.TRUE_DAMAGE, damager));
+            bleedParticles(damaged, (int) Math.round(tickDamage)).receivers(32, true).spawn();
+
             if (damageTicks.decrementAndGet() < 1) {
                 bleedingEntity.remove(uuid);
                 bleedTask.cancel();
@@ -135,5 +135,23 @@ public class HoeReworkListener implements Listener {
             damaged.setNoDamageTicks(noDamageTick);
             damaged.setLastDamage(lastDamage);
         }, onRetired, MINECRAFT_TICK_BETWEEN_DAMAGE_TICK, MINECRAFT_TICK_BETWEEN_DAMAGE_TICK);
+    }
+
+    private static ParticleBuilder bleedParticles(LivingEntity target, int damage) {
+        return Particle.INSTANT_EFFECT.builder()
+                .location(target.getLocation().add(0, target.getHeight() / 2, 0))
+                .color(Color.RED.getRGB())
+                .offset(0.5, 0.2, -.5)
+                .count(damage);
+    }
+
+    public static boolean handleBleedingMap(UUID uuid, AtomicInteger damageTicks) {
+        if (bleedingEntity.containsKey(uuid)) {
+            bleedingEntity.get(uuid).set(DAMAGE_TICKS);
+            return true;
+        }
+
+        bleedingEntity.put(uuid, damageTicks);
+        return false;
     }
 }
