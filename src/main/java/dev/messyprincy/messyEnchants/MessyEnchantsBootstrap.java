@@ -160,6 +160,7 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .minimumCost(MIN_5)
                         .maximumCost(MAX_5)
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
+                        .exclusiveWith(event.getOrCreateTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE))
         );
 
         registry.register(
@@ -172,18 +173,6 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .minimumCost(MIN_1)
                         .maximumCost(MAX_1)
                         .activeSlots(EquipmentSlotGroup.HAND)
-        );
-
-        registry.register(
-                EnchantKeys.HEAVY_STRIKE,
-                b -> b.description(Component.text("Heavy Strike"))
-                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.HOES))
-                        .anvilCost(1)
-                        .maxLevel(3)
-                        .weight(5)
-                        .minimumCost(MIN_3)
-                        .maximumCost(MAX_3)
-                        .activeSlots(EquipmentSlotGroup.MAINHAND)
         );
 
         registry.register(
@@ -209,6 +198,19 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         .maximumCost(MAX_3)
                         .activeSlots(EquipmentSlotGroup.MAINHAND)
                         .exclusiveWith(RegistrySet.keySet(EnchantmentKeys.LOOTING))
+        );
+
+        registry.register(
+                EnchantKeys.GIANT_SLAYER,
+                b -> b.description(Component.text("Giant Slayer"))
+                        .supportedItems(event.getOrCreateTag(ItemTypeTagKeys.HOES))
+                        .anvilCost(1)
+                        .maxLevel(5)
+                        .weight(2)
+                        .minimumCost(MIN_5)
+                        .maximumCost(MAX_5)
+                        .activeSlots(EquipmentSlotGroup.MAINHAND)
+                        .exclusiveWith(event.getOrCreateTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE))
         );
     }
 
@@ -282,7 +284,7 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                         EnchantKeys.MITIGATE,
                         EnchantKeys.PULL,
                         EnchantKeys.EXECUTE,
-                        EnchantKeys.HEAVY_STRIKE,
+                        EnchantKeys.GIANT_SLAYER,
                         EnchantKeys.INSIGHT));
 
         registrar.addToTag(EnchantmentTagKeys.ON_MOB_SPAWN_EQUIPMENT,
@@ -295,10 +297,13 @@ class MessyEnchantsBootstrap implements PluginBootstrap {
                 Set.of(
                         EnchantKeys.EXECUTE,
                         EnchantKeys.CLEAVING,
-                        EnchantKeys.HEAVY_STRIKE,
+                        EnchantKeys.GIANT_SLAYER,
                         EnchantKeys.INSIGHT));
 
-        registrar.addToTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE, Set.of(EnchantKeys.CLEAVING));
+        registrar.addToTag(EnchantmentTagKeys.EXCLUSIVE_SET_DAMAGE, Set.of(
+                EnchantKeys.CLEAVING,
+                EnchantKeys.EXECUTE,
+                EnchantKeys.GIANT_SLAYER));
     }
 
     private void registerDamageTypeTags(PostFlattenTagRegistrar<DamageType> registrar) {

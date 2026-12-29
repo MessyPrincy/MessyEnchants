@@ -25,10 +25,11 @@ public class ImpalingListener implements Listener {
         Location location = trident.getLocation();
         if (origin == null || origin.getWorld() != location.getWorld()) return;
 
-        double distance = origin.distance(location);
-        double ratio = Math.min(distance / MAX_DISTANCE, 1.0);
-        double distanceBonus = (BONUS_DISTANCE_MAX_DAMAGE_PER_LEVEL * level) * ratio;
+        e.setDamage(e.getDamage() + baseDamageBonus + getDistanceBonusDamage(level, origin.distance(location)));
+    }
 
-        e.setDamage(e.getDamage() + baseDamageBonus + distanceBonus);
+    private static double getDistanceBonusDamage(int level, double distance) {
+        double ratio = Math.min(distance / MAX_DISTANCE, 1.0);
+        return (BONUS_DISTANCE_MAX_DAMAGE_PER_LEVEL * level) * ratio;
     }
 }

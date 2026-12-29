@@ -23,15 +23,15 @@ Chestplates, (8 * enchantLevel)% of final damage (If higher than 1) taken is red
 
 **Execute (V)**
 
-Hoes, gives up to (40 * enchantLevel)% damage boost based on the target's missing health
+Hoes, grants up to (40 * enchantLevel)% damage boost based on the target's missing health. Exclusive with Giant Slayer
+
+**Giant Slayer (V)**
+
+Hoes, grant up to (15 * enchantLevel)% damage boost if the target has more health. Exclusive with Execute
 
 **Dual Wield (I)**
 
 Hoes, if you are wielding the same two weapons that are Dual Wield enchanted, you strike the target once more with 50% of your damage (with Direct Damage)
-
-**Heavy Strike (III)**
-
-Hoes, grant your weapon (1 * enchantLevel) damage in exchange for -(25 * enchantLevel)% attack speed
 
 **Perfection (I)**
 
@@ -88,7 +88,7 @@ Now deals a bonus 2.5 damage to targets in water or in rain. Has the default att
 
 **Hoes**
 
-Now deals 3 damage but a range of 2. Attacks from the hoe cause the target bleed for 3 (0.3 for players) True Damage over 6 seconds
+Now have a range of 2. Base speed and attack damage changed depending on the material. Attacks from the hoe cause the target bleed for 3 (0.3 for players) True Damage over 6 seconds
 
 ### Added Damage Types, and Item Tags
 

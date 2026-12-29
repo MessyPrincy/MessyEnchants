@@ -11,9 +11,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.EntityEquipment;
-import org.bukkit.inventory.ItemStack;
 
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class MitigateListener implements Listener {
@@ -33,8 +31,7 @@ public class MitigateListener implements Listener {
         EntityEquipment equipment = livingEntity.getEquipment();
         if (equipment == null) return;
 
-        ItemStack chestplate = equipment.getChestplate();
-        int level = EnchantUtils.getLevel(chestplate, EnchantKeys.MITIGATE);
+        int level = EnchantUtils.getLevel(equipment.getChestplate(), EnchantKeys.MITIGATE);
         if (level < 1) return;
 
         double finalDamage = e.getFinalDamage();

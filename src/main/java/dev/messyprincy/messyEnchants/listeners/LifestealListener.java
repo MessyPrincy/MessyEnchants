@@ -3,7 +3,6 @@ package dev.messyprincy.messyEnchants.listeners;
 import dev.messyprincy.messyEnchants.damages.DamageKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantKeys;
 import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
-import net.kyori.adventure.text.Component;
 import org.bukkit.Particle;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Damageable;
@@ -13,7 +12,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.inventory.ItemStack;
 
 public class LifestealListener implements Listener {
     private static final double HEAL_PERCENT_PER_LEVEL = 0.05;
@@ -43,8 +41,7 @@ public class LifestealListener implements Listener {
 
             damager = (Damageable) e.getDamager();
 
-            ItemStack weapon = damager.getWeapon();
-            level = EnchantUtils.getLevel(weapon, EnchantKeys.LIFESTEAL);
+            level = EnchantUtils.getLevel(damager.getWeapon(), EnchantKeys.LIFESTEAL);
         }
 
         if (level < 1) return;

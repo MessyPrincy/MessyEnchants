@@ -8,7 +8,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDeathEvent;
-import org.bukkit.inventory.ItemStack;
 
 public class InsightListener implements Listener {
     private static final double MULTIPLIER_PER_LEVEL = 0.25;
@@ -21,8 +20,7 @@ public class InsightListener implements Listener {
         Entity causingEntity = damageSource.getCausingEntity();
         if (!(causingEntity instanceof Player murderer)) return;
 
-        ItemStack weapon = murderer.getWeapon();
-        int level = EnchantUtils.getLevel(weapon, EnchantKeys.INSIGHT);
+        int level = EnchantUtils.getLevel(murderer.getWeapon(), EnchantKeys.INSIGHT);
         if (level < 1) return;
 
         int droppedExp = e.getDroppedExp();

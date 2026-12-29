@@ -30,8 +30,7 @@ public class CleavingListener implements Listener {
         EntityDamageEvent.DamageCause damageCause = e.getCause();
         if (damageCause != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
 
-        ItemStack weapon = damager.getWeapon();
-        int level = EnchantUtils.getLevel(weapon, EnchantKeys.CLEAVING);
+        int level = EnchantUtils.getLevel(damager.getWeapon(), EnchantKeys.CLEAVING);
         if (level < 1) return;
 
         e.setDamage(e.getDamage() + (DAMAGE_PER_LEVEL * level));
@@ -49,6 +48,7 @@ public class CleavingListener implements Listener {
         e.setCancelled(true);
 
         Player player = e.getPlayer();
+        player.clearActiveItem();
 
         ItemStack shield = player.getInventory().getItemInOffHand();
         player.setCooldown(shield, BASE_COOLDOWN + TICKS_COOLDOWN_PER_LEVEL * level);

@@ -11,7 +11,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.EntityEquipment;
-import org.bukkit.inventory.ItemStack;
 
 public class PerfectionListener implements Listener {
     private static final double BASE_CRITICAL = 1.5;
@@ -30,8 +29,7 @@ public class PerfectionListener implements Listener {
         EntityEquipment equipment = livingDamager.getEquipment();
         if (equipment == null) return;
 
-        ItemStack weapon = equipment.getItemInMainHand();
-        int level = EnchantUtils.getLevel(weapon, EnchantKeys.PERFECTION);
+        int level = EnchantUtils.getLevel(equipment.getItemInMainHand(), EnchantKeys.PERFECTION);
         if (level < 1) return;
 
         double baseDamage = e.getDamage() / BASE_CRITICAL;

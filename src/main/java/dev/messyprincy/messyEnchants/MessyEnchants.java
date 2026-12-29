@@ -17,7 +17,6 @@ public final class MessyEnchants extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new MitigateListener(), instance);
         getServer().getPluginManager().registerEvents(new ExecuteListener(), instance);
         getServer().getPluginManager().registerEvents(new DualWieldListener(), instance);
-        getServer().getPluginManager().registerEvents(new HeavyStrikeListener(), instance);
         getServer().getPluginManager().registerEvents(new PerfectionListener(), instance);
         getServer().getPluginManager().registerEvents(new InsightListener(), instance);
         getServer().getPluginManager().registerEvents(new TridentReworkListener(), instance);
@@ -26,6 +25,7 @@ public final class MessyEnchants extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new HoeReworkListener(), instance);
         getServer().getPluginManager().registerEvents(new PunchListener(), instance);
         getServer().getPluginManager().registerEvents(new RiptideListener(), instance);
+        getServer().getPluginManager().registerEvents(new GiantSlayerEnchant(), instance);
     }
 
     @Override

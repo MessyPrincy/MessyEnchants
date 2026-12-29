@@ -8,6 +8,7 @@ import io.papermc.paper.datacomponent.item.AttackRange;
 import io.papermc.paper.datacomponent.item.ItemAttributeModifiers;
 import io.papermc.paper.datacomponent.item.SwingAnimation;
 import io.papermc.paper.event.entity.EntityEquipmentChangedEvent;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
 import org.bukkit.attribute.Attribute;
@@ -16,6 +17,7 @@ import org.bukkit.damage.DamageType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -30,8 +32,19 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class HoeReworkListener implements Listener {
+    private record HoeStats(double damage, double speed) {}
+
+    private static final Map<Material, HoeStats> HOE_STATS = Map.of(
+            Material.WOODEN_HOE,    new HoeStats(1, 0.5),
+            Material.GOLDEN_HOE,    new HoeStats(2, 0.5),
+            Material.STONE_HOE,     new HoeStats(2, 1.0),
+            Material.COPPER_HOE,    new HoeStats(3, 1.0),
+            Material.IRON_HOE,      new HoeStats(4, 1.5),
+            Material.DIAMOND_HOE,   new HoeStats(5, 2.0),
+            Material.NETHERITE_HOE, new HoeStats(6, 2.0));
+
     private static final int BASE_ATTACK_DAMAGE = 1;
-    private static final int HOE_ATTACK_DAMAGE = 3;
+    private static final int BASE_ATTACK_SPEED = 4;
     private static final int HOE_ATTACK_RANGE = 2;
     private static final int MINECRAFT_TICK_BETWEEN_DAMAGE_TICK = 40;
     private static final int DAMAGE_TICKS = 3;
@@ -39,7 +52,7 @@ public class HoeReworkListener implements Listener {
 
     private static final Map<UUID, AtomicInteger> bleedingEntity = new HashMap<>();
 
-    @EventHandler
+    @EventHandler (ignoreCancelled = true, priority = EventPriority.LOWEST)
     public void onEntityEquipmentChanged(EntityEquipmentChangedEvent e) {
         var change = e.getEquipmentChanges().get(EquipmentSlot.HAND);
         if (change == null) return;
@@ -47,15 +60,16 @@ public class HoeReworkListener implements Listener {
         LivingEntity entity = e.getEntity();
         if (!(entity instanceof Player player)) return;
 
-        ItemStack weapon = player.getEquipment().getItemInMainHand();
-        if (!Tag.ITEMS_HOES.isTagged(weapon.getType())) return;
+        ItemStack weapon = player.getInventory().getItemInMainHand();
+        HoeStats stats = HOE_STATS.get(weapon.getType());
+        if (stats == null) return;
 
         if (weapon.isDataOverridden(DataComponentTypes.ATTACK_ANIMATION)) return;
 
         weapon.setData(DataComponentTypes.ATTACK_ANIMATION,
                 SwingAnimation.swingAnimation()
                         .type(SwingAnimation.Animation.STAB)
-                        .duration((int) Math.round(20.0 / player.getAttribute(Attribute.ATTACK_SPEED).getValue()))
+                        .duration((int) Math.round(20 / stats.speed()))
                         .build());
 
         weapon.setData(DataComponentTypes.ATTACK_RANGE,
@@ -64,7 +78,12 @@ public class HoeReworkListener implements Listener {
         weapon.setData(DataComponentTypes.ATTRIBUTE_MODIFIERS,
                 ItemAttributeModifiers.itemAttributes()
                         .addModifier(Attribute.ATTACK_DAMAGE, new AttributeModifier(
-                                NamespacedKey.minecraft("base_attack_damage"), HOE_ATTACK_DAMAGE - BASE_ATTACK_DAMAGE,
+                                NamespacedKey.minecraft("base_attack_damage"),
+                                stats.damage() - BASE_ATTACK_DAMAGE,
+                                AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND))
+                        .addModifier(Attribute.ATTACK_SPEED, new AttributeModifier(
+                                NamespacedKey.minecraft("base_attack_speed"),
+                                stats.speed() - BASE_ATTACK_SPEED,
                                 AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND))
                         .build());
     }
@@ -82,8 +101,7 @@ public class HoeReworkListener implements Listener {
         EntityEquipment equipment = damager.getEquipment();
         if (equipment == null) return;
 
-        ItemStack weapon = equipment.getItemInMainHand();
-        if (!Tag.ITEMS_HOES.isTagged(weapon.getType())) return;
+        if (!Tag.ITEMS_HOES.isTagged(equipment.getItemInMainHand().getType())) return;
 
         AtomicInteger damageTicks = new AtomicInteger(DAMAGE_TICKS);
 
@@ -94,7 +112,6 @@ public class HoeReworkListener implements Listener {
         }
 
         bleedingEntity.put(uuid, damageTicks);
-
         Runnable onRetired = () -> bleedingEntity.remove(uuid);
 
         double tickDamage = damaged instanceof Player ? TICK_DAMAGE/10 : TICK_DAMAGE;
@@ -108,7 +125,7 @@ public class HoeReworkListener implements Listener {
             int noDamageTick = damaged.getNoDamageTicks();
             double lastDamage = damaged.getLastDamage();
 
-            damaged.damage(TICK_DAMAGE/DAMAGE_TICKS, DamageUtils.getDamageSource(DamageKeys.TRUE_DAMAGE));
+            damaged.damage(tickDamage/DAMAGE_TICKS, DamageUtils.getDamageSource(DamageKeys.TRUE_DAMAGE));
             if (damageTicks.decrementAndGet() < 1) {
                 bleedingEntity.remove(uuid);
                 bleedTask.cancel();

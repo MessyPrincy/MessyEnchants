@@ -16,6 +16,8 @@ import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 
 public class DualWieldListener implements Listener {
+    private static final double SECOND_HIT_DAMAGE_PERCENTAGE = 0.5;
+
     @SuppressWarnings("UnstableApiUsage")
     @EventHandler (ignoreCancelled = true, priority = EventPriority.NORMAL)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
@@ -42,7 +44,7 @@ public class DualWieldListener implements Listener {
 
         off.damage(1, livingDamaged);
 
-        double secondHit = e.getDamage() / 2;
+        double secondHit = e.getDamage() * SECOND_HIT_DAMAGE_PERCENTAGE;
 
         livingDamaged.getScheduler().runDelayed(MessyEnchants.instance, _ -> {
             if (livingDamaged.isDead()) return;

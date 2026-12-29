@@ -13,8 +13,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.EntityEquipment;
-import org.bukkit.inventory.ItemStack;
-
 
 public class ExecuteListener implements Listener {
     private static final double DAMAGE_INCREASE_PER_LEVEL = 0.4;
@@ -34,16 +32,13 @@ public class ExecuteListener implements Listener {
         EntityEquipment equipment = livingDamager.getEquipment();
         if (equipment == null) return;
 
-        ItemStack weapon = equipment.getItemInMainHand();
-        int level = EnchantUtils.getLevel(weapon, EnchantKeys.EXECUTE);
+        int level = EnchantUtils.getLevel(equipment.getItemInMainHand(), EnchantKeys.EXECUTE);
         if (level < 1) return;
 
         AttributeInstance attribute = livingDamaged.getAttribute(Attribute.MAX_HEALTH);
         if (attribute == null) return;
 
-        double currentHealth = livingDamaged.getHealth();
-        double maxHealth = attribute.getValue();
-        double percentHealthMissing = 1 - (currentHealth/maxHealth);
+        double percentHealthMissing = getPercentHealthMissing(livingDamaged.getHealth(), attribute.getValue());
 
         e.setDamage(getDamage(e.getDamage(), level, percentHealthMissing));
     }
@@ -51,5 +46,9 @@ public class ExecuteListener implements Listener {
     public static double getDamage(double damage, int level, double percentHealthMissing) {
         double damageIncrease = (level * DAMAGE_INCREASE_PER_LEVEL) * percentHealthMissing;
         return (damage + (damage * damageIncrease));
+    }
+
+    public static double getPercentHealthMissing(double currentHp, double maxHp) {
+        return 1 - (currentHp/maxHp);
     }
 }
