@@ -6,7 +6,6 @@ import dev.messyprincy.messyEnchants.enchants.EnchantUtils;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -17,7 +16,7 @@ import org.bukkit.inventory.EntityEquipment;
 public class GiantSlayerEnchant implements Listener {
     private static final double DAMAGE_PER_LEVEL = 0.15;
 
-    @EventHandler (ignoreCancelled = true, priority = EventPriority.LOWEST)
+    @EventHandler (ignoreCancelled = true, priority = EventPriority.LOW)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent e) {
         DamageType damageType = e.getDamageSource().getDamageType();
         if (damageType.is(DamageKeys.DIRECT_DAMAGE) ||

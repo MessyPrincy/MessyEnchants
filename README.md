@@ -88,7 +88,7 @@ Now deals a bonus 2.5 damage to targets in water or in rain. Has the default att
 
 **Hoes**
 
-Now have a range of 2. Base speed and attack damage changed depending on the material. Attacks from the hoe cause the target bleed for 3 (0.3 for players) True Damage over 6 seconds
+Now have a range of 2. Base speed and attack damage changed depending on the material. Attacks from the hoe cause the target bleed for the hoe's damage stat (10% for players) True Damage over 6 seconds
 
 ### Added Damage Types, and Item Tags
 

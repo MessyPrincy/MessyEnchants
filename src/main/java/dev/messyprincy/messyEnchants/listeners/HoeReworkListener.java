@@ -48,7 +48,6 @@ public class HoeReworkListener implements Listener {
     private static final int HOE_ATTACK_RANGE = 2;
     private static final int MINECRAFT_TICK_BETWEEN_DAMAGE_TICK = 40;
     private static final int DAMAGE_TICKS = 3;
-    private static final double TICK_DAMAGE = 1;
 
     private static final Map<UUID, AtomicInteger> bleedingEntity = new HashMap<>();
 
@@ -101,7 +100,9 @@ public class HoeReworkListener implements Listener {
         EntityEquipment equipment = damager.getEquipment();
         if (equipment == null) return;
 
-        if (!Tag.ITEMS_HOES.isTagged(equipment.getItemInMainHand().getType())) return;
+        ItemStack weapon = equipment.getItemInMainHand();
+        HoeStats stats = HOE_STATS.get(weapon.getType());
+        if (stats == null) return;
 
         AtomicInteger damageTicks = new AtomicInteger(DAMAGE_TICKS);
 
@@ -114,7 +115,7 @@ public class HoeReworkListener implements Listener {
         bleedingEntity.put(uuid, damageTicks);
         Runnable onRetired = () -> bleedingEntity.remove(uuid);
 
-        double tickDamage = damaged instanceof Player ? TICK_DAMAGE/10 : TICK_DAMAGE;
+        double tickDamage = damaged instanceof Player ? stats.damage/10 : stats.damage;
 
         damaged.getScheduler().runAtFixedRate(MessyEnchants.instance, bleedTask -> {
             if (damaged.isDead()) {
