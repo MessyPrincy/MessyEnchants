@@ -1,4 +1,25 @@
-Just a plugin of vanilla-like custom enchants using paper's newest data-driven registries
+# Meßy's Enchants
+
+Vanilla-style custom enchantments for Paper, built on its data-driven registries. Adds 11 new enchantments and reworks several vanilla enchantments and items.
+
+## Requirements
+- Paper 26.4
+- Java 25
+
+## Installation
+1. Build the plugin (see below).
+2. Put the jar in your server's `plugins` folder.
+3. Restart the server.
+
+## Building from source
+```
+git clone https://github.com/MessyPrincy/MessyEnchants.git
+cd MessyEnchants
+./gradlew build
+```
+On Windows, use `gradlew.bat build`. The jar is created in `build/libs`.
+
+To try it on a local test server, run `./gradlew runServer`.
 
 ## Current included enchants
 **Bore (I)**

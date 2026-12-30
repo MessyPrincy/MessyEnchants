@@ -1,6 +1,6 @@
 name: MessyEnchants
 description: $description
-prefix: DougDougUtilUtil
+prefix: MessyEnchants
 version: '${version}'
 
 main: dev.messyprincy.messyEnchants.MessyEnchants
